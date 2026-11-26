@@ -84,7 +84,7 @@ export function createStops(L, dom) {
             '</a>' +
             '<h3 class="ring-h">Make your best form a habit.</h3>' +
             '<p class="ring-sub">Two sensors read every shot, one on the back of the hand and one on the forearm. The sleeve buzzes when your form is right.</p>' +
-            '<p class="ring-status">I wrote the C++ firmware and soldered the boards. The first prototype ran on a court on Oct 8, 2026; a second board passed every sensor and motor test on Nov 2, 2026.</p>' +
+            '<p class="ring-status">I soldered the boards and wrote the C++ firmware with Claude Code. The first prototype ran on a court on Oct 8, 2026; a second board passed every sensor and motor test on Nov 2, 2026.</p>' +
             '<p class="ring-status">Top 4 of 221 at USC\'s 2026 New Venture Seed Competition, with a $10,000 award.</p>' +
             '<p class="ring-lab-links"><a href="betta.html" class="ring-pill ring-pill-ink">The Betta page</a><button type="button" class="ring-pill" data-go="journey">The journey</button></p>',
 
