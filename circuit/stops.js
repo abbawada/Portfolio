@@ -84,7 +84,7 @@ export function createStops(L, dom) {
             '</a>' +
             '<h3 class="ring-h">Make your best form a habit.</h3>' +
             '<p class="ring-sub">Two sensors read every shot, one on the back of the hand and one on the forearm. The sleeve buzzes when your form is right.</p>' +
-            '<p class="ring-status">I soldered the boards and wrote the C++ firmware with Claude Code. The first prototype ran on a court on Oct 8, 2026; a second board passed every sensor and motor test on Nov 2, 2026.</p>' +
+            '<p class="ring-status">I soldered the boards and wrote the C++ firmware. The first prototype ran on a court on Oct 8, 2026; a second board passed every sensor and motor test on Nov 2, 2026.</p>' +
             '<p class="ring-status">Top 4 of 221 at USC\'s 2026 New Venture Seed Competition, with a $10,000 award.</p>' +
             '<p class="ring-lab-links"><a href="betta.html" class="ring-pill ring-pill-ink">The Betta page</a><button type="button" class="ring-pill" data-go="journey">The journey</button></p>',
 
@@ -96,7 +96,7 @@ export function createStops(L, dom) {
             headline: 'Remembers every shot. Records none.',
             sub: 'Talk to your AI from behind your ear. Memora sees every shot you make and miss, and keeps no pictures.',
             steps: ['Ask out loud between sets, and hear the answer.', 'Makes and misses log themselves, with no camera on the hoop.', 'Each frame is read on the device, then erased.'],
-            did: 'With Claude Code, I routed its first board in KiCad (six layers, zero design-rule errors) and drew its shell for 3D printing.',
+            did: 'I routed its first board in KiCad (six layers, zero design-rule errors) and drew its shell for 3D printing.',
             status: 'Designed, not built yet. Next: test whether a camera at the temple can call free-throw makes and misses 95% of the time, before any boards are ordered.',
             links: '<a href="memora.html" class="ring-pill ring-pill-ink">The Memora page</a><button type="button" class="ring-pill" data-go="betta">Betta feels the shot</button>'
         }),
@@ -109,7 +109,7 @@ export function createStops(L, dom) {
             headline: 'You turn the pages. Dreama paints the places.',
             sub: 'A thin screen that clips to your book and paints each scene as you read.',
             steps: ['Clip Dreama to your book\'s back cover.', 'Read. Dreama\'s camera follows your page.', 'The story reaches a new place. Dreama paints it.'],
-            did: 'With Claude Code, I laid out its first ESP32-P4 board in KiCad (four layers, zero design-rule errors) and drew a first build to 3D print.',
+            did: 'I laid out its first ESP32-P4 board in KiCad (four layers, zero design-rule errors) and drew a first build to 3D print.',
             status: 'Tested in simulation: Dreama found the open page 16 times out of 16. The first Dreama is ready to build.',
             links: '<a href="dreama.html" class="ring-pill ring-pill-ink">The Dreama page</a>' + out('https://dreama-site.vercel.app', 'Try it on a page &#8599;')
         }),
