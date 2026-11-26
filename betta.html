@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Betta | Abba Wada</title>
-    <meta name="description" content="Betta is a haptic shooting sleeve for basketball. Dual IMUs learn your shot signature, and a tap on the wrist corrects drift.">
+    <meta name="description" content="Betta is a personalized haptic shooting sleeve that buzzes when your form is right.">
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=17.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -21,9 +21,12 @@
         <a class="site-name" href="index.html">Abba Wada</a>
         <nav class="site-nav" aria-label="Primary">
             <a href="betta.html" aria-current="page">Betta</a>
+            <a href="memora.html">Memora</a>
+            <a href="dreama.html">Dreama</a>
             <a href="projects.html">Projects</a>
             <a href="writing.html">Writing</a>
             <a href="about.html">About</a>
+            <a href="index.html?tour" class="nav-start">Start here</a>
         </nav>
     </header>
 
@@ -32,14 +35,23 @@
             <img src="images/betta_crest_gold.png" alt="Betta crest" class="betta-crest" width="320" height="285" decoding="async">
             <p class="betta-kicker">Featured Project</p>
             <h1 class="betta-title">Betta</h1>
-            <p class="betta-tagline">The shooting sleeve that learns the shot only you take, then helps you repeat it.</p>
-            <p class="betta-lede">I'm building Betta, a haptic shooting sleeve for basketball. It reads every rep at the elbow and wrist, and when one drifts, a tap on the wrist says so.</p>
+            <p class="betta-tagline">Make your best form a habit.</p>
+            <p class="betta-lede">I'm building Betta, a personalized haptic shooting sleeve for basketball. Two sensors read every shot, one on the back of the hand and one on the forearm, and the sleeve buzzes when your form is right.</p>
         </section>
 
         <section class="betta-showcase">
-            <img src="images/betta_sleeve_portrait_1x.jpg" srcset="images/betta_sleeve_portrait_1x.jpg 1x, images/betta_sleeve_portrait.jpg 2x" alt="The Betta sleeve" class="betta-showcase-sleeve" width="640" height="800" loading="lazy" decoding="async">
-            <div class="betta-showcase-phone">
-                <img src="images/betta_app_screen_2_1x.png" srcset="images/betta_app_screen_2_1x.png 1x, images/betta_app_screen_2.png 2x" alt="The Betta app during a live session" width="320" height="690" loading="lazy" decoding="async">
+            <figure class="showcase-media">
+                <picture><source type="image/webp" srcset="images/betta_sleeve_hero-800.webp 800w, images/betta_sleeve_hero-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 620px">
+                <img src="images/betta_sleeve_hero-1600.jpg" srcset="images/betta_sleeve_hero-800.jpg 800w, images/betta_sleeve_hero-1600.jpg 1600w" sizes="(max-width: 900px) 90vw, 620px" alt="A player lining up a shot in the black Betta sleeve" width="1600" height="900" decoding="async"></picture>
+                <figcaption>Concept image.</figcaption>
+            </figure>
+            <div class="showcase-copy">
+                <h2>How Betta works</h2>
+                <ol class="showcase-steps">
+                    <li><div>Hold your shooting pose until it buzzes twice</div></li>
+                    <li><div>Take 5 shots so Betta learns your best form</div></li>
+                    <li><div>Practice. Match it, feel the buzz</div></li>
+                </ol>
             </div>
         </section>
 
@@ -47,11 +59,11 @@
             <div class="betta-stats">
                 <div class="betta-stat">
                     <span class="betta-stat-headline">Top 4 of 221</span>
-                    <p>The project placed 4th of 221 teams at USC's 2026 New Venture Seed Competition and received a $10,000 award.</p>
+                    <p>Betta placed 4th of 221 teams at USC's 2026 New Venture Seed Competition and received a $10,000 award.</p>
                 </div>
                 <div class="betta-stat">
                     <span class="betta-stat-headline">Hand-built</span>
-                    <p>I built the prototype by hand, moving from a breadboard to soldered protoboard.</p>
+                    <p>I built the prototype by hand, moving from a breadboard to a soldered protoboard. A second board passed every sensor and motor test on Nov 2, 2026.</p>
                 </div>
                 <div class="betta-stat">
                     <span class="betta-stat-headline">Working prototype</span>
@@ -79,8 +91,8 @@
                 <figcaption>Oct 8, 2026. First court session, sound on: one long buzz means a good rep.</figcaption>
             </figure>
             <figure class="betta-video">
-                <img src="images/betta_counted_shot_1x.jpg" srcset="images/betta_counted_shot_1x.jpg 1x, images/betta_counted_shot.jpg 2x" alt="A player releases a free throw in the Betta sleeve. The sleeve counted 21 of 21 free throws." width="720" height="1280" loading="lazy" decoding="async">
-                <figcaption>21 of 21 free throws counted.</figcaption>
+                <img src="images/betta_counted_shot_1x.jpg" srcset="images/betta_counted_shot_1x.jpg 1x, images/betta_counted_shot.jpg 2x" alt="A player releases a free throw in the Betta sleeve. The sleeve detected 21 of 21 free throws." width="720" height="1280" loading="lazy" decoding="async">
+                <figcaption>Same session: the sleeve detected 21 of 21 free throws.</figcaption>
             </figure>
         </section>
 
@@ -93,11 +105,11 @@
                 <span>Embedded Firmware</span>
                 <span>Circuit Design</span>
             </div>
-            <a href="https://betta.live" target="_blank" rel="noopener noreferrer" class="betta-link">Visit betta.live →</a>
+            <a href="https://trainbetta.tech" target="_blank" rel="noopener noreferrer" class="betta-link">Visit trainbetta.tech →</a>
         </section>
     </main>
 
-    <script src="wave.js"></script>
-    <script src="script.js"></script>
+    <script src="wave.js?v=17.0"></script>
+    <script src="script.js?v=17.0"></script>
 </body>
 </html>

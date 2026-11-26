@@ -49,11 +49,14 @@
         { id: 3, at: [34, 110] }
     ];
 
-    /* The seven stops. anchor is where the label pin and the camera go;
-       labelZ lifts the pin; labelSide 'left' or 'below' hangs the chip
-       that side of the dot; boxes are blocked-in geometry:
+    /* The ten stops, in lap order. anchor is where the label pin goes, and
+       the camera too unless aim names another spot; labelZ lifts the pin; labelSide 'left' or 'below' (phoneSide on an upright phone) hangs
+       the chip that side of the dot; boxes are blocked-in geometry:
        [u, v, w, d, h, z0, tone]. The world places each stop's internals,
-       details and signs relative to boxes[0], so a stop moves as one. */
+       details and signs relative to boxes[0], so a stop moves as one.
+       Round 8: Memora (03) and Dreama (04) join after Betta, and the
+       numbers follow the tour: what a visitor weighing his work needs
+       first comes first, and Contact closes it. */
     var LOCATIONS = [
         /* V1.3 Session 2: every stop carries one saturated signature colour
            (on its mark and its accents, nowhere else) and one dimensional
@@ -78,31 +81,46 @@
                    pylon: [138, 70, 6, 6, 50], head: [135, 69, 12, 4, 6, 50],
                    lights: [[97, 71], [97, 103], [143, 103]], lightH: 26,
                    rep: [150, 99] } },
-        { id: 'education', num: '03', name: 'Education', section: 'Campus corner', sector: 1,
+        /* Round 8: Memora beside the court, because Betta feels the shot and
+           Memora sees where it went. A display head wearing the one arm
+           behind the ear, a practice hoop in front of it; a ball arcs
+           through the net and the camera's light answers. head: plan
+           centre, radius and the way the face looks (degrees from +u
+           toward +v); hoop: plan centre and rim height. */
+        { id: 'memora', num: '03', name: 'Memora', section: 'Shootaround', sector: 1,
+          anchor: [186.4, 100.1], aim: [168, 93], labelZ: 1, labelSide: 'below', signature: '#c0702f',
+          mark: { text: 'MEMORA', at: [183, 91.5, 0.3], h: 4.2, face: 'u' },
+          boxes: [[159, 79, 25.5, 24.5, 0.3, 0, 'wall']],
+          head: { at: [166, 93], r: 4.3, yaw: -16 }, hoop: { at: [177, 87.5], rim: 10 } },
+        /* Round 8: Dreama beside the press room, a reading room: an open
+           book, Dreama on its steel clip over the back cover painting the
+           place on the page; every few seconds a page turns and the picture
+           changes. book: plan centre, the way its pages face the reader
+           (degrees from +u toward +v) and one page's width and depth. */
+        { id: 'dreama', num: '04', name: 'Dreama', section: 'Reading room', sector: 3,
+          anchor: [49.5, 66], aim: [37, 65], labelZ: 1, phoneSide: 'left', signature: '#e0705a',
+          mark: { text: 'DREAMA', at: [31.5, 52, 19.5], h: 4.2, face: 'v' },
+          boxes: [[24, 53, 26, 24.5, 0.3, 0, 'wall']],
+          book: { at: [37.5, 66.5], face: 45, page: [8, 11.5], scale: 1.2 } },
+        { id: 'projects', num: '05', name: 'Projects', section: 'Pit garage', sector: 3,
+          anchor: [128, 168], labelZ: 9, labelSide: 'below', phoneSide: 'left', signature: '#ff6a1f',
+          mark: { text: 'PROJECTS', at: [100, 168, 11], h: 6, face: 'v' },
+          boxes: [[72, 162, 60, 12, 8, 0, 'wall'], [70, 160, 64, 15, 0.6, 8, 'roof']] },
+        { id: 'education', num: '06', name: 'Education', section: 'Campus corner', sector: 1,
           anchor: [180, 152], labelZ: 1, labelSide: 'below', signature: '#c8102e',
           mark: { text: 'EDUCATION', at: [165, 142, 9], h: 4.6, face: 'v' },
           boxes: [[158, 116, 18, 30, 0.6, 0, 'wall'], [158, 138, 18, 8, 9, 0, 'wall'], [170, 116, 6, 22, 7, 0, 'wall'],
                   [158, 116, 12, 8, 9, 0, 'wall'], [163, 145.4, 7, 1.2, 5, 0, 'wall']] },
-        { id: 'economics', num: '04', name: 'Economics', section: 'The exchange', sector: 2,
+        { id: 'economics', num: '07', name: 'Economics', section: 'The exchange', sector: 2,
           anchor: [37, 18], labelZ: 30, signature: '#1fb46a',
           mark: { text: 'ECONOMICS', at: [37, 18, 14], h: 4.6, face: 'v' },
           boxes: [[22, 10, 30, 18, 10, 0, 'wall'], [31, 12, 12, 12, 14, 0, 'wall'], [22, 9, 31, 20, 0.4, 10, 'roof']],
           ticker: { face: 'v', text: 'PLUME TOKEN YIELD VAULTS  ·  ETHEREUM VALIDATORS  ·  THE MEDICI NETWORK' } },
-        { id: 'writing', num: '05', name: 'Writing', section: 'Press room', sector: 3,
+        { id: 'writing', num: '08', name: 'Writing', section: 'Press room', sector: 3,
           anchor: [78, 109], labelZ: 1, labelSide: 'below', signature: '#ff3d8a',
           mark: { text: 'WRITING', at: [79, 104, 11.6], h: 4.8, face: 'v' },
           boxes: [[73, 98, 12, 12, 11, 0, 'wall'], [72, 97, 14, 14, 0.6, 11, 'roof'], [74, 111, 10, 4, 1, 0, 'wall']] },
-        { id: 'projects', num: '06', name: 'Projects', section: 'Pit garage', sector: 3,
-          anchor: [128, 168], labelZ: 9, labelSide: 'below', signature: '#ff6a1f',
-          mark: { text: 'PROJECTS', at: [100, 168, 11], h: 6, face: 'v' },
-          boxes: [[72, 162, 60, 12, 8, 0, 'wall'], [70, 160, 64, 15, 0.6, 8, 'roof']] },
-        { id: 'contact', num: '07', name: 'Contact', section: 'Pit wall', sector: 3,
-          anchor: [150, 183], labelZ: 1.5, signature: '#2f5bff',
-          mark: { text: 'CONTACT', at: [52, 183.7, 1.8], h: 4.4, face: 'v' },
-          boxes: [[37, 183, 113, 1.4, 1.8, 0, 'wall'], [96, 182.2, 6, 0.8, 3.6, 0, 'roof'], [106, 182.2, 3, 0.8, 2.6, 0, 'roof'],
-                  [75, 181, 2.4, 1.6, 3.2, 0, 'wall'], [83, 181, 2.4, 1.6, 3.2, 0, 'wall'], [111, 181, 2.4, 1.6, 3.2, 0, 'wall'], [125, 181, 2.4, 1.6, 3.2, 0, 'wall'], [139, 181, 2.4, 1.6, 3.2, 0, 'wall']],
-          board: { text: 'ABBA.WADA10@GMAIL.COM' } },
-        /* Round 7: the Journey, the lab on the map. The drawn timeline of
+        /* Round 7 (stop 08 then, 09 since round 8): the Journey, the lab on the map. The drawn timeline of
            building Betta (circuit/lab.js) plays on a big screen that stands
            behind the court's right end and faces the camera; in front of it
            six plinths rise left to right, one per stage, each with its prop
@@ -111,12 +129,18 @@
            'd'). screen: its plan centre, width and height, and the height
            of its bottom edge. steps: the first and last plinth, their
            radius, the first height and the rise per step. */
-        { id: 'journey', num: '08', name: 'Journey', section: 'The lab', sector: 1,
+        { id: 'journey', num: '09', name: 'Journey', section: 'The lab', sector: 1,
           anchor: [158, 47], labelZ: 49, signature: '#8b5cf6',
           mark: { text: 'JOURNEY', at: [158, 47, 35.4], h: 4.4, face: 'd' },
           boxes: [[145, 33, 31, 35, 0.3, 0, 'wall']],
           screen: { at: [158, 47], w: 36, h: 24, z0: 9 },
-          steps: { from: [151, 65.5], to: [175, 41.5], r: 2.6, h0: 1.6, dh: 1.5 } }
+          steps: { from: [151, 65.5], to: [175, 41.5], r: 2.6, h0: 1.6, dh: 1.5 } },
+        { id: 'contact', num: '10', name: 'Contact', section: 'Pit wall', sector: 3,
+          anchor: [150, 183], labelZ: 1.5, signature: '#2f5bff',
+          mark: { text: 'CONTACT', at: [52, 183.7, 1.8], h: 4.4, face: 'v' },
+          boxes: [[37, 183, 113, 1.4, 1.8, 0, 'wall'], [96, 182.2, 6, 0.8, 3.6, 0, 'roof'], [106, 182.2, 3, 0.8, 2.6, 0, 'roof'],
+                  [75, 181, 2.4, 1.6, 3.2, 0, 'wall'], [83, 181, 2.4, 1.6, 3.2, 0, 'wall'], [111, 181, 2.4, 1.6, 3.2, 0, 'wall'], [125, 181, 2.4, 1.6, 3.2, 0, 'wall'], [139, 181, 2.4, 1.6, 3.2, 0, 'wall']],
+          board: { text: 'ABBA.WADA10@GMAIL.COM' } }
     ];
     /* Round 7: the drop zone, where the skydiver from the helicopter
        lands: a target on the lawn left of the court and a windsock. Not a
@@ -133,14 +157,25 @@
         { at: [203, 126], face: 'u', panels: [{ text: 'IMU  ·  HAPTICS  ·  FIRMWARE', w: 18, h: 6.5, z0: 3 }] }
     ];
 
-    /* The lap guide drives past the stops in this order. */
-    var LAP = ['about', 'betta', 'journey', 'education', 'economics', 'writing', 'projects', 'contact'];
+    /* Round 8: the tour (Start here) stops in this order. A visitor can
+       ask for one field's route instead, from the About stop; every route
+       opens on About and ends on Contact. */
+    var LAP = ['about', 'betta', 'memora', 'dreama', 'projects', 'education', 'economics', 'writing', 'journey', 'contact'];
+    var ROUTES = {
+        all: LAP,
+        hardware: ['about', 'betta', 'memora', 'dreama', 'projects', 'education', 'contact'],
+        data: ['about', 'betta', 'projects', 'economics', 'education', 'contact'],
+        finance: ['about', 'economics', 'education', 'writing', 'betta', 'contact'],
+        product: ['about', 'betta', 'memora', 'dreama', 'journey', 'contact']
+    };
+    var ROUTE_NAMES = { all: 'Everything', hardware: 'Hardware', data: 'Data', finance: 'Finance', product: 'Product' };
 
-    /* What moves on its own: the seven cars (one system, not seven), the
-       start flag, the sleeve shimmer, one board flicker, and the Betta
-       helicopter, which shadows the race leader from high up (it was a
-       blimp until round 6: the skydiver on the Projects stop jumps from it). */
-    var AMBIENT = ['grid-cars', 'start-flag', 'sleeve-shimmer', 'board-flicker', 'helicopter'];
+    /* What moves on its own: the ten cars (one system, not ten), the start
+       flag, the sleeve shimmer, one board flicker, the Betta helicopter,
+       which shadows the race leader from high up (it was a blimp until
+       round 6: the skydiver on the Projects stop jumps from it), and since
+       round 8 Memora's practice shot and Dreama's page turn. */
+    var AMBIENT = ['grid-cars', 'start-flag', 'sleeve-shimmer', 'board-flicker', 'helicopter', 'memora-shot', 'dreama-page'];
 
     /* Scenery, blocked in. */
     var GRANDSTAND = [[84, -26, 48, 6, 5, 0, 'wall'], [84, -30, 48, 5, 9, 0, 'wall'], [82, -32, 52, 13, 0.8, 9, 'roof']];
@@ -169,10 +204,10 @@
         [104, 14, 4], [118, 10, 4], [141, 15, 5], [186, 13, 5], [62, 22, 5], [71, 22, 5], [85, 23, 5], [93, 20, 6],
         [109, 26, 6], [118, 20, 5], [139, 22, 6], [162, 21, 5], [196, 24, 4], [38, 33, 5], [60, 36, 6], [76, 34, 4],
         [97, 33, 6], [108, 32, 5], [140, 34, 6], [33, 46, 5], [41, 43, 5], [53, 45, 6], [60, 45, 4], [87, 42, 6],
-        [93, 44, 4], [107, 47, 4], [118, 45, 4], [131, 45, 6], [137, 48, 6], [183, 44, 4], [20, 53, 5], [38, 59, 4],
-        [93, 58, 5], [126, 54, 5], [137, 54, 4], [183, 59, 5], [21, 68, 6], [42, 66, 5], [51, 65, 6], [87, 70, 4],
-        [118, 66, 6], [183, 65, 5], [29, 75, 4], [53, 77, 4], [64, 80, 5], [152, 79, 6], [164, 77, 5], [49, 91, 6],
-        [63, 89, 4], [49, 101, 5], [159, 99, 5], [176, 100, 4], [181, 99, 5], [9, 108, 5], [21, 110, 4], [66, 110, 5],
+        [93, 44, 4], [107, 47, 4], [118, 45, 4], [131, 45, 6], [137, 48, 6], [183, 44, 4], [20, 53, 5],
+        [93, 58, 5], [126, 54, 5], [137, 54, 4], [183, 59, 5], [21, 68, 6], [87, 70, 4],
+        [118, 66, 6], [183, 65, 5], [53, 77, 4], [64, 80, 5], [152, 79, 6], [164, 77, 5], [49, 91, 6],
+        [63, 89, 4], [49, 101, 5], [9, 108, 5], [21, 110, 4], [66, 110, 5],
         [162, 110, 6], [170, 110, 5], [8, 120, 5], [74, 120, 5], [83, 125, 6], [99, 119, 5], [104, 125, 5], [121, 121, 4],
         [139, 120, 5], [53, 130, 5], [66, 136, 4], [71, 136, 6], [84, 135, 4], [94, 132, 5], [104, 135, 4], [116, 136, 6],
         [130, 136, 6], [28, 142, 4], [55, 141, 4], [66, 143, 6], [99, 143, 5], [121, 142, 4], [126, 142, 6], [141, 143, 5],
@@ -201,6 +236,8 @@
         { id: 'mapping', project: 'visual-mapping', name: 'Visual Mapping', code: 'MAP', number: '7', accent: '#00b8d4', stop: 'projects' },
         { id: 'validators', project: 'ethereum-validators', name: 'Validators', code: 'ETH', number: '32', accent: '#8a63ff', stop: 'economics' },
         { id: 'temp', project: 'home-temp-monitor', name: 'Temp Monitor', code: 'TMP', number: '21', accent: '#00d6a1', stop: 'projects' },
+        { id: 'memora', project: 'memora', name: 'Memora', code: 'MEM', number: '22', accent: '#c0702f', stop: 'memora' },
+        { id: 'dreama', project: 'dreama', name: 'Dreama', code: 'DRM', number: '16', accent: '#e0705a', stop: 'dreama' },
         { id: 'skydive', project: 'skydiving', name: 'Skydiving', code: 'SKY', number: '13', accent: '#8fd3ff', stop: 'projects' }   // round 6: the jump instrument, pale sky so it stays apart from Visual Mapping's bondi
     ];
 
@@ -282,7 +319,7 @@
         NAME: NAME, PLACE: PLACE, SIZE: SIZE,
         TRACK: TRACK, TRACK_WIDTH: TRACK_WIDTH, START: START,
         PIT: PIT, PIT_WIDTH: PIT_WIDTH, SECTORS: SECTORS, PLATE: PLATE, DZ: DZ,
-        LOCATIONS: LOCATIONS, LAP: LAP, AMBIENT: AMBIENT, HOARDINGS: HOARDINGS,
+        LOCATIONS: LOCATIONS, LAP: LAP, ROUTES: ROUTES, ROUTE_NAMES: ROUTE_NAMES, AMBIENT: AMBIENT, HOARDINGS: HOARDINGS,
         GRANDSTAND: GRANDSTAND, PADDOCK: PADDOCK, CARPARK: CARPARK, BILLBOARDS: BILLBOARDS,
         GRAVEL: GRAVEL, TREES: TREES, HELI: HELI, BLIMP: BLIMP, FLAG: FLAG, GRID: GRID, BARRIERS: BARRIERS, CAMPUS_CURBS: CAMPUS_CURBS, RUNOFF: RUNOFF,
         PALETTE: PALETTE,

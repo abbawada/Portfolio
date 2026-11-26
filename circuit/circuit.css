@@ -100,6 +100,11 @@ body.circuit a:focus-visible, body.circuit button:focus-visible { outline: 2px s
     margin-bottom: 1.25rem;
 }
 
+.ring-hud-place { line-height: 1.65; }   /* round 8: two short lines, clear of the About mark */
+/* two lines sit closer to the button; a short desktop keeps one line and the old spacing, so the About label stays clear */
+@media (min-height: 761px), (max-width: 760px) { .ring-hud .ring-hud-place { margin-bottom: 0.75rem; } }
+@media (min-width: 761px) and (max-height: 760px) { .ring-hud-more { display: none; } }
+
 .ring-lap {
     min-height: 40px;
     padding: 0.5rem 1.125rem;
@@ -117,8 +122,8 @@ body.circuit a:focus-visible, body.circuit button:focus-visible { outline: 2px s
 .ring-lap:hover { background: var(--ink); color: var(--paper); }
 .ring-lap[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
-/* Round 7: one pill under the name, Start lap, filled ink; on the lap it
-   inverts and reads Leave lap. The same filled pill is the first action on
+/* Round 7: one pill under the name, Start here, filled ink; on the tour it
+   inverts and reads Leave tour. The same filled pill is the first action on
    the jump's card. */
 .ring-hud-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .ring-primary { background: var(--ink); color: var(--paper); }
@@ -142,7 +147,7 @@ body.circuit a.ring-primary:hover { color: var(--ink); }
 .ring-hint.is-out { opacity: 0; }
 
 /* V1.3 Session 3: the obvious exit from the lap, bottom centre while the
-   camera is riding; the lap button and Escape leave too */
+   camera is riding; the Start here button and Escape leave too */
 .ring-lap-exit {
     position: fixed;
     left: 50%;
@@ -177,9 +182,9 @@ body.circuit a.ring-primary:hover { color: var(--ink); }
 .ring-lap-exit:hover kbd { border-color: rgba(20, 20, 20, 0.4); }
 
 /* ------------------------------------------------------------
-   Start lap (round 7): one bar at the bottom of the world, the
-   stop it is on, a clock that runs out on each stop, Next stop
-   and Leave lap. Beside the panel when one is open, above the
+   The tour (round 7, Start here since round 8): one bar at the bottom
+   of the world, the stop it is on, a clock that runs out on each stop,
+   Next and Leave tour. Beside the panel when one is open, above the
    sheet on a phone.
    ------------------------------------------------------------ */
 .ring-tour {
@@ -576,6 +581,14 @@ body.ring-open .ring-broadcast { right: calc(var(--ring-panel-w) + 1.5rem); }
     color: var(--muted);
     max-width: 236px;
 }
+/* round 8: ten cars; a short desktop keeps the top seven rows, so the
+   Grid never reaches up over the Journey's label */
+@media (min-width: 761px) and (max-height: 760px) {
+    .ring-tower .ring-tower-row:nth-child(n+9) { display: none; }
+}
+@media (min-width: 761px) and (orientation: portrait) {   /* an upright tablet: the top three, so the labels under the Grid stay */
+    .ring-tower .ring-tower-row:nth-child(n+5), .ring-tower-foot { display: none; }
+}
 .ring-map-stop {
     fill: var(--ink);
     stroke: transparent;
@@ -695,6 +708,10 @@ body.ring-open .ring-broadcast { right: calc(var(--ring-panel-w) + 1.5rem); }
     .ring-hud { max-width: 15rem; }
     .ring-hud-line { font-size: 0.875rem; line-height: 1.4; }
     .ring-map { width: 130px; height: 82px; }
+    /* round 8: ten stops on a phone, the labels a size down so they stay apart */
+    .ring-pin-name { font-size: 0.5625rem; letter-spacing: 0.08em; }
+    .ring-pin-text { padding: 0.2rem 0.35rem 0.2rem 0.3rem; }
+    .ring-pin { gap: 0.35rem; }
     .ring-tower { width: 150px; font-size: 0.625rem; }
     .ring-tower-foot { font-size: 0.4375rem; max-width: 150px; }
     /* round 7: on a phone the Grid keeps its top three rows, so the bigger map shows beside it */
@@ -703,7 +720,7 @@ body.ring-open .ring-broadcast { right: calc(var(--ring-panel-w) + 1.5rem); }
     .ring-tower-meta { gap: 0.5rem; }
     body.ring-open .ring-broadcast { display: none; }
     /* the two pills on one row, so they never push the hint into the Grid */
-    .ring-hud-actions { flex-wrap: nowrap; }
+    .ring-hud-actions { flex-wrap: nowrap; width: max-content; max-width: calc(100vw - 2.5rem); }
     .ring-hud-actions .ring-lap { padding-left: 0.875rem; padding-right: 0.875rem; white-space: nowrap; }
     /* the exit pill clears the mini-map (bottom right) by sitting bottom left, and
        a phone has no Escape key to name */
@@ -711,9 +728,16 @@ body.ring-open .ring-broadcast { right: calc(var(--ring-panel-w) + 1.5rem); }
     .ring-lap-exit kbd { display: none; }
     /* the lap bar sits above the sheet, full width, no Escape to name */
     .ring-tour { left: 1rem; right: 1rem; transform: none; min-width: 0; border-radius: 14px; }
-    body.ring-open .ring-tour { left: 1rem; width: auto; bottom: calc(54vh + 0.6rem); }
+    /* round 8: right was left at the desktop's beside-the-panel value, which on a phone squeezed the bar to a sliver */
+    body.ring-open .ring-tour { left: 1rem; right: 1rem; width: auto; max-width: none; bottom: calc(54vh + 0.6rem); }
     .ring-tour-btn kbd { display: none; }
     .ring-tour { padding: 0.6rem 0.6rem 0.6rem 0.75rem; }
+    /* round 8: the sheet tightens its head during the tour */
+    body.ring-lapping .ring-panel-head { padding: 0.875rem 0 0.625rem; margin-bottom: 0.875rem; }
+    /* round 8: a phone's Grid shows place, code and gap; the names only ever arrived cut off */
+    .ring-tower-name { display: none; }
+    .ring-tower { width: 150px; }
+    .ring-tower-row { grid-template-columns: 1.5rem 2.1rem 1fr; }
     .ring-tour-row { flex-wrap: wrap; row-gap: 0.45rem; }
     .ring-tour-step { flex: 1 0 100%; }   /* the stop's name on its own line, the two buttons under it */
     .ring-tour-btn { flex: 1 1 0; padding-left: 0.7rem; padding-right: 0.7rem; }
@@ -721,7 +745,12 @@ body.ring-open .ring-broadcast { right: calc(var(--ring-panel-w) + 1.5rem); }
 }
 /* a short phone has no room for the first-visit hint between the pills and the Grid */
 @media (max-width: 760px) and (max-height: 700px) {
-    .ring-hint { display: none; }
+    .ring-hint, .ring-map { display: none; }
+}
+/* round 8: a shorter phone keeps the top two cars and a smaller mini-map, so the lower labels show */
+@media (max-width: 760px) and (max-height: 760px) {
+    .ring-tower .ring-tower-row:nth-child(n+4) { display: none; }
+    .ring-map { width: 104px; height: 66px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -848,3 +877,31 @@ body.is-poster .ring-hud, body.is-poster .ring-pins, body.is-poster .ring-map, b
 .ring-sky-line { margin-top: 0; }
 .ring-inline-link { text-decoration: underline; text-underline-offset: 0.15em; }
 .ring-inline-link:hover { color: var(--accent-ink, var(--ink)); }
+
+/* round 8: the product stops (Memora, Dreama, and the Betta stop's line):
+   the caption under the picture, the line, how it is designed to work,
+   today's status, and a filled pill for the main way in */
+.ring-hero.is-tall img { aspect-ratio: 5 / 4; object-position: 55% 30%; }
+.ring-cap { margin: -0.75rem 0 1.5rem; font-family: var(--font-serif); font-size: 0.875rem; color: var(--muted); }
+.ring-h { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.375rem, 2.4vw, 1.625rem); letter-spacing: -0.015em; line-height: 1.2; margin-bottom: 0.5rem; text-wrap: balance; }
+.ring-sub { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.5; color: var(--muted); margin-bottom: 1.25rem; }
+.ring-label { font-family: var(--font-chrome); font-style: italic; font-weight: 700; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 0.375rem; }
+.ring-steps { list-style: none; counter-reset: step; margin: 0 0 1.25rem; border-top: 1px solid var(--hairline); }
+.ring-steps li { counter-increment: step; display: grid; grid-template-columns: 2.25rem 1fr; align-items: baseline; padding: 0.6rem 0; border-bottom: 1px solid var(--hairline); font-family: var(--font-serif); font-size: 1rem; line-height: 1.45; }
+.ring-steps li::before { content: counter(step); font-family: var(--font-chrome); font-style: italic; font-weight: 700; font-size: 0.875rem; color: var(--accent-ink); }
+.ring-status { font-family: var(--font-serif); font-size: 0.9375rem; line-height: 1.5; padding-left: 0.875rem; border-left: 3px solid var(--accent); margin-bottom: 1.25rem; }
+/* two classes, because lab.css repeats .ring-pill after this file */
+.ring-pill.ring-pill-ink { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+body.circuit a.ring-pill.ring-pill-ink { color: var(--paper); }
+.ring-pill.ring-pill-ink:hover { background: var(--paper); color: var(--ink); }
+body.circuit a.ring-pill.ring-pill-ink:hover { color: var(--ink); }
+.ring-contact-links { margin-top: 1.25rem; }
+.ring-routes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 0.25rem; }
+.ring-work { list-style: none; margin: 0 0 1.25rem; border-top: 1px solid var(--hairline); }
+.ring-work li { padding: 0.875rem 0; border-bottom: 1px solid var(--hairline); font-family: var(--font-serif); font-size: 1rem; line-height: 1.5; }
+.ring-work strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; margin-bottom: 0.2rem; }
+body.circuit .ring-work a { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-color: var(--accent); white-space: nowrap; }
+/* round 8: on the tour the bar is the one control (Next, Leave tour): the
+   neighbour buttons, the HUD button and its lines, and the Grid step aside */
+body.ring-lapping .ring-panel-hop, body.ring-lapping .ring-hud-actions { display: none; }
+body.ring-lapping .ring-hud-line, body.ring-lapping .ring-hud-place, body.ring-lapping .ring-hint, body.ring-lapping .ring-tower { visibility: hidden; }

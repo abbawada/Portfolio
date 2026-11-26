@@ -6,7 +6,7 @@ export function mountPoster(L, dom, stops) {
     if (!P || !dom.poster) return null;
     const SVG = 'http://www.w3.org/2000/svg';
     const byId = {}; L.LOCATIONS.forEach(l => { byId[l.id] = l; });
-    let open = null, returnTo = null;
+    let open = null, returnTo = null, route = L.LAP;
 
     const box = document.createElement('div'); box.className = 'ring-poster-box';
     const img = document.createElement('img');
@@ -15,7 +15,7 @@ export function mountPoster(L, dom, stops) {
     box.appendChild(img);
     const svg = document.createElementNS(SVG, 'svg');
     svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none');
-    svg.classList.add('ring-poster-areas'); svg.setAttribute('aria-label', 'Stops on the lap'); svg.setAttribute('role', 'group');
+    svg.classList.add('ring-poster-areas'); svg.setAttribute('aria-label', 'Stops on the map'); svg.setAttribute('role', 'group');
     for (const a of P.areas) {
         const loc = byId[a.id]; if (!loc) continue;
         const poly = document.createElementNS(SVG, 'polygon');
@@ -34,13 +34,30 @@ export function mountPoster(L, dom, stops) {
     dom.poster.appendChild(box);
     dom.poster.hidden = false;
 
+    /* without the world, the tour is the panel stepping through a route */
+    function tour(key) {
+        route = L.ROUTES[key] || L.LAP;
+        const start = open === route[0] && key ? 1 : 0;
+        go(byId[route[start]], dom.lapBtn);
+    }
+    function hops(id) {
+        if (!dom.hopPrev || !dom.hopNext) return;
+        const order = route.indexOf(id) > -1 ? route : L.LAP, i = order.indexOf(id), n = order.length;
+        const prev = byId[order[(i - 1 + n) % n]], next = byId[order[(i + 1) % n]];
+        dom.hopPrev.textContent = '\u2190 ' + prev.num + '  ' + prev.name; dom.hopPrev.dataset.id = prev.id;
+        dom.hopNext.textContent = next.num + '  ' + next.name + ' \u2192'; dom.hopNext.dataset.id = next.id;
+    }
+    if (dom.hopPrev && dom.hopNext) for (const b of [dom.hopPrev, dom.hopNext]) b.addEventListener('click', () => go(byId[b.dataset.id], returnTo));
+    if (dom.lapBtn) dom.lapBtn.addEventListener('click', () => tour(null));
     function go(loc, from) {
         open = loc.id; returnTo = from;
         dom.panelKicker.textContent = loc.num + ' ' + loc.section;
         dom.panelTitle.textContent = loc.name;
         dom.panel.dataset.id = loc.id;
+        hops(loc.id);
         stops.render(loc);
         dom.panel.hidden = false; dom.panel.classList.add('is-open');
+        dom.panel.scrollTop = 0;
         document.body.classList.add('ring-open');
         dom.panelClose.focus({ preventScroll: true });
     }
@@ -56,5 +73,5 @@ export function mountPoster(L, dom, stops) {
     window.addEventListener('keydown', e => {
         if (e.key === 'Escape' && !document.body.classList.contains('stage-open')) close();
     });
-    return { go: id => { const loc = byId[id]; if (loc) go(loc, svg.querySelector('[aria-label*="' + loc.name + '"]')); }, close, state: () => ({ open }) };
+    return { go: id => { const loc = byId[id]; if (loc) go(loc, svg.querySelector('[aria-label*="' + loc.name + '"]')); }, tour, close, state: () => ({ open }) };
 }

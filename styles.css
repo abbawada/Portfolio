@@ -149,7 +149,23 @@ main {
 
 .site-nav {
     display: flex;
-    gap: clamp(1rem, 3vw, 2rem);
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem clamp(1rem, 2.6vw, 1.75rem);
+}
+
+/* round 8: the way into the guided tour, on every page */
+.site-nav a.nav-start {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.site-nav a.nav-start:hover {
+    background: var(--paper);
+    color: var(--ink);
 }
 
 .site-nav a {
@@ -1790,3 +1806,310 @@ body.home {
         font-size: 0.9rem;
     }
 }
+
+/* ------------------------------------------------------------
+   Round 8: product pages (Betta, Memora, Dreama share the
+   .betta-* page components) and the Now building strip on
+   Projects
+   ------------------------------------------------------------ */
+
+.skills-group {
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+}
+
+.skills-group + .skills-grid {
+    margin-top: 0.625rem;
+}
+
+.product-status {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 0.35rem 0.8rem;
+}
+
+/* the dark panel: a picture beside how the product is designed to work */
+.showcase-media {
+    margin: 0;
+}
+
+.showcase-media img {
+    width: 100%;
+    border-radius: var(--radius);
+}
+
+.betta-showcase figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--dark-faint);
+}
+
+.showcase-copy h2 {
+    color: var(--dark-text);
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+}
+
+.showcase-copy p {
+    margin-top: 0.875rem;
+    color: var(--dark-muted);
+}
+
+.showcase-steps {
+    list-style: none;
+    counter-reset: step;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--dark-hairline);
+}
+
+.showcase-steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    align-items: baseline;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--dark-hairline);
+    color: var(--dark-text);
+    line-height: 1.45;
+}
+
+.showcase-steps li::before {
+    content: counter(step);
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.showcase-steps li span {
+    display: block;
+    color: var(--dark-muted);
+    font-size: 0.9375rem;
+}
+
+.showcase-wide {
+    display: block;
+}
+
+.showcase-wide video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    background: #000;
+}
+
+.product-section {
+    margin-top: clamp(3.5rem, 9vh, 6rem);
+}
+
+.product-section > h2 {
+    font-weight: 700;
+    font-size: clamp(1.625rem, 3.5vw, 2.125rem);
+    letter-spacing: -0.015em;
+}
+
+.product-section > p {
+    margin-top: 0.75rem;
+    max-width: 60ch;
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+.film {
+    position: relative;
+    margin-top: 1.75rem;
+}
+
+.film video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    background: #000;
+}
+
+.figure-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 1.75rem;
+}
+
+.product-figure img,
+.product-figure video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--hairline);
+}
+
+.product-figure figcaption,
+.film figcaption,
+.paintings figcaption {
+    margin-top: 0.625rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.product-figure figcaption strong,
+.paintings figcaption strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.proof-figures {
+    display: grid;
+    gap: 2rem;
+    align-content: center;
+}
+
+.paintings {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.75rem;
+    list-style: none;
+}
+
+.paintings img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.product-quote {
+    margin-top: clamp(3.5rem, 9vh, 6rem);
+    max-width: 40ch;
+}
+
+.product-quote p:first-child {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+}
+
+.product-quote p + p {
+    margin-top: 1rem;
+    color: var(--muted);
+}
+
+.product-next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+}
+
+/* Projects: what is being built now, above the shelf */
+
+.now {
+    margin-top: 2rem;
+}
+
+.now-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+    list-style: none;
+}
+
+.now-grid a {
+    display: block;
+}
+
+.now-grid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--hairline);
+}
+
+.now-grid strong {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+}
+
+.now-grid span {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.shelf-head {
+    margin-top: clamp(2.5rem, 6vh, 4rem);
+    border-top: 1px solid var(--hairline);
+    padding-top: 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .paintings {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .figure-pair,
+    .now-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .paintings {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 0.5rem;
+    }
+
+    .paintings li {
+        flex: 0 0 72%;
+        scroll-snap-align: start;
+    }
+
+    .product-next {
+        flex-direction: column;
+    }
+}
+
+/* round 8: pieces the Memora and Dreama pages add */
+.product-mark { display: block; }
+.betta-milestones.is-tight { margin-top: 1.75rem; align-items: start; }
+.betta-showcase.showcase-wide .film { margin-top: 0; }
+.betta-showcase .film video { border-radius: var(--radius); }
+.betta-showcase .film figcaption { color: var(--dark-faint); }
+.steps-paper { margin-top: 0; border-top-color: var(--hairline); }
+.steps-paper li { border-bottom-color: var(--hairline); color: var(--ink); font-family: var(--font-display); font-weight: 600; }
+.steps-paper li::before { color: var(--accent-ink); }
+.steps-paper li span { color: var(--muted); font-family: var(--font-serif); font-weight: 400; font-size: 1rem; margin-top: 0.25rem; }
+.betta-showcase .showcase-steps li { font-family: var(--font-display); font-weight: 600; }
+.betta-showcase .showcase-steps li span { font-family: var(--font-serif); font-weight: 400; margin-top: 0.25rem; font-size: 1rem; }
+.product-figure figcaption em, .paintings figcaption em, .film figcaption em { font-style: italic; }
+.text-link { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-color: var(--accent); }
+.betta-stat p .betta-link { white-space: nowrap; }
+.xmb-hint .hint-touch { display: none; }
+@media (pointer: coarse) { .xmb-hint .hint-fine { display: none; } .xmb-hint .hint-touch { display: inline; } }

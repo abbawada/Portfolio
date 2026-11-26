@@ -7,6 +7,8 @@ const revealTargets = document.querySelectorAll([
     '.betta-milestones',
     '.betta-videos',
     '.betta-footer',
+    '.product-section',
+    '.product-quote',
     '.publication-item',
     '.about-body',
     '.about-section'
@@ -102,7 +104,8 @@ if ('IntersectionObserver' in window) {
 }
 
 const rigVideo = document.querySelector('video[data-autoplay]');
-const rigToggle = document.getElementById('bettaRigToggle');
+/* the one toggle that controls that clip (Betta's rig, Dreama's film) */
+const rigToggle = rigVideo && rigVideo.id ? document.querySelector('.video-motion-toggle[aria-controls="' + rigVideo.id + '"]') : null;
 
 function updateRigToggle() {
     if (!rigVideo || !rigToggle) return;

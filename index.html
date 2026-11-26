@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abba Wada | Building Betta</title>
-    <meta name="description" content="Abba Wada, 23. Building Betta, a haptic shooting sleeve for basketball that learns your shot and taps your wrist when a rep drifts.">
+    <meta name="description" content="Abba Wada, USC economics 2026. Building wearable hardware: Betta, a basketball shooting sleeve that buzzes when your form is right, plus Memora and Dreama.">
     <meta property="og:title" content="Abba Wada | Building Betta">
-    <meta property="og:description" content="Building Betta, a shooting sleeve that learns your shot and taps your wrist when a rep drifts.">
+    <meta property="og:description" content="Building wearable hardware: Betta, a basketball shooting sleeve that buzzes when your form is right, plus Memora and Dreama.">
     <meta property="og:image" content="https://abbawada.github.io/Portfolio/images/betta_hero_court.jpg">
     <meta property="og:url" content="https://abbawada.github.io/Portfolio/">
     <meta property="og:type" content="website">
@@ -14,12 +14,12 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="circuit/circuit.css?v=16.0">
-    <link rel="stylesheet" href="circuit/lab.css?v=16.0">
+    <link rel="stylesheet" href="circuit/circuit.css?v=17.0">
+    <link rel="stylesheet" href="circuit/lab.css?v=17.0">
     <!-- the site stylesheet dresses the panels; it need not block the first paint.
          Every script and stylesheet carries a build query so a deploy never pairs a new page with a cached module. -->
-    <link rel="stylesheet" href="styles.css?v=16.0" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="styles.css?v=16.0"></noscript>
+    <link rel="stylesheet" href="styles.css?v=17.0" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="styles.css?v=17.0"></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,600;1,700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -32,24 +32,24 @@
         <p class="ring-hud-ring">Wada Ring</p>
         <h1 class="ring-hud-name">Abba Wada</h1>
         <p class="ring-hud-line">I'm 23, on a mission to put elite performance in the hands of every young dreamer.</p>
-        <p class="ring-hud-place">Los Angeles, CA</p>
+        <p class="ring-hud-place">USC Economics 2026 &middot; Los Angeles<span class="ring-hud-more"><br>Building wearable hardware</span></p>
         <div class="ring-hud-actions">
-            <button class="ring-lap ring-primary" id="ringLap" type="button" aria-pressed="false">Start lap</button>
+            <button class="ring-lap ring-primary" id="ringLap" type="button" aria-pressed="false">Start here</button>
         </div>
-        <p class="ring-hint" id="ringHint" hidden>Click a stop to open it, or the helicopter to jump.</p>
-        <p class="ring-visually-hidden">Drag to explore, scroll to zoom. Tab moves between the eight stops and the helicopter, Enter opens a stop or starts the jump, Escape closes it. Start lap rides the circuit and opens every stop in turn: Next stop moves on, Escape leaves the lap.</p>
+        <p class="ring-hint" id="ringHint" hidden>Click a stop to open it, or the helicopter to skydive.</p>
+        <p class="ring-visually-hidden">Drag to explore, scroll to zoom. Tab moves between the ten stops and the helicopter, Enter opens a stop or starts the jump, Escape closes it. Start here rides the circuit and opens the stops in turn, starting with About: Next moves on, Escape leaves the tour.</p>
     </header>
 
-    <nav class="ring-pins" id="ringPins" aria-label="Stops on the lap"></nav>
+    <nav class="ring-pins" id="ringPins" aria-label="Stops on the map"></nav>
     <!-- round 7: the altimeter beside the falling diver -->
     <div class="ring-alt" id="ringAlt" aria-hidden="true" hidden><span id="ringAltText">13,500 FT</span></div>
 
-    <!-- round 7, Start lap: where the lap is, the clock on the open stop, the way on and the way out -->
-    <div class="ring-tour" id="ringTour" role="group" aria-label="The lap" hidden>
+    <!-- round 7, the tour (Start here): where it is, the clock on the open stop, the way on and the way out -->
+    <div class="ring-tour" id="ringTour" role="group" aria-label="The tour" hidden>
         <div class="ring-tour-row">
             <span class="ring-tour-step" id="ringTourStep" aria-live="polite">Next</span>
-            <button class="ring-tour-btn ring-tour-next" id="ringTourNext" type="button">Next stop</button>
-            <button class="ring-tour-btn" id="ringTourLeave" type="button">Leave lap <kbd>Esc</kbd></button>
+            <button class="ring-tour-btn ring-tour-next" id="ringTourNext" type="button">Next</button>
+            <button class="ring-tour-btn" id="ringTourLeave" type="button">Leave tour <kbd>Esc</kbd></button>
         </div>
         <span class="ring-tour-bar" aria-hidden="true"><i id="ringTourFill"></i></span>
     </div>
@@ -58,7 +58,7 @@
     <button class="ring-lap-exit" id="ringJumpExit" type="button" hidden>Back to the map <kbd>Esc</kbd></button>
     <div class="ring-jump-card" id="ringJumpCard" role="group" aria-label="Skydiving" tabindex="-1" hidden>
         <p class="ring-jump-kicker">Skydiving</p>
-        <p class="ring-jump-line">In the making: a jump instrument with a barometer, LiDAR, GPS and haptics.</p>
+        <p class="ring-jump-line">In the making: a jump instrument with a barometer, LiDAR, GPS, and haptics.</p>
         <div class="ring-jump-actions">
             <a class="ring-lap ring-primary" id="ringJumpReel" href="https://www.instagram.com/reel/Ddv8Qr_gruP/" target="_blank" rel="noopener noreferrer" aria-label="Watch the reel, opens in a new tab">Watch the reel</a>
             <button class="ring-lap" id="ringJumpAgain" type="button">Jump again</button>
@@ -95,6 +95,8 @@
             </div>
             <nav class="ring-poster-links" aria-label="Sections">
                 <a href="betta.html">Betta</a>
+                <a href="memora.html">Memora</a>
+                <a href="dreama.html">Dreama</a>
                 <a href="projects.html">Projects</a>
                 <a href="writing.html">Writing</a>
                 <a href="about.html">About</a>
@@ -102,14 +104,14 @@
         </div>
     </noscript>
 
-    <script defer src="circuit/layout.js?v=16.0"></script>
-    <script defer src="circuit/pulse.js?v=16.0"></script>
-    <script defer src="betta-capture.js?v=16.0"></script>
-    <script defer src="cases.js?v=16.0"></script>
+    <script defer src="circuit/layout.js?v=17.0"></script>
+    <script defer src="circuit/pulse.js?v=17.0"></script>
+    <script defer src="betta-capture.js?v=17.0"></script>
+    <script defer src="cases.js?v=17.0"></script>
     <script type="module">
-        import { mount } from './circuit/world.js?v=16.0';
-        import { attach } from './circuit/nav.js?v=16.0';
-        import { createStops } from './circuit/stops.js?v=16.0';
+        import { mount } from './circuit/world.js?v=17.0';
+        import { attach } from './circuit/nav.js?v=17.0';
+        import { createStops } from './circuit/stops.js?v=17.0';
         const L = window.CircuitLayout;
         const q = new URLSearchParams(location.search);
         if (q.get('poster')) document.body.classList.add('is-poster');   // tools/circuit/poster.py: the world alone
@@ -148,6 +150,7 @@
             onCase: (id, kind) => bridge.onCase && bridge.onCase(id, kind),
             onJump: () => bridge.jump && bridge.jump(), canJump: () => !!bridge.jump,   // the Jump pill in Projects, only where there is a helicopter
             onGo: id => bridge.go && bridge.go(id),   // a pill in one panel that opens another stop
+            onRoute: key => bridge.route && bridge.route(key),   // round 8: the About stop's field choice runs the tour that way
             labStart: () => world && world.journey ? world.journey.index() : 0,   // the lab opens at the stage the screen on the map is showing
             onLabStage: i => { if (world && world.journey) world.journey.goTo(i, true); } });
         if (!q.get('nowebgl')) {
@@ -159,6 +162,9 @@
             bridge.onCase = nav.attendCase;
             bridge.jump = nav.startJump;   // the Jump pill in Projects
             bridge.go = nav.go;
+            bridge.route = nav.chooseRoute;
+            /* round 8: index.html?tour (or ?tour=hardware) starts the tour once the world and its marks are up */
+            if (q.has('tour')) Promise.resolve(world.marked).then(() => nav.startLap(q.get('tour') || 'all'));
             dom.jumpReel.addEventListener('click', () => { if (world.attendCase) world.attendCase('skydiving', 'row'); });   // one bump; no panel is open, so nothing dwells
             nav.setGrid(L.GRID);   // the field; the order and the gaps are the race's own, and the visitor's tour is its one live input. Nothing on this page is fetched.
             // tools/circuit/shot.py: ?zoom=2.5&at=100,170 frames a detail
@@ -170,8 +176,8 @@
             // no WebGL: the poster with clickable regions replaces the canvas
             document.body.classList.add('ring-no-webgl');
             const s = document.createElement('script');
-            s.src = 'circuit/poster-areas.js?v=16.0';
-            s.onload = () => import('./circuit/poster.js?v=16.0').then(m => { const poster = m.mountPoster(L, dom, stops); bridge.go = id => poster && poster.go(id); window.__circuit = { poster, stops }; });
+            s.src = 'circuit/poster-areas.js?v=17.0';
+            s.onload = () => import('./circuit/poster.js?v=17.0').then(m => { const poster = m.mountPoster(L, dom, stops); bridge.go = id => poster && poster.go(id); bridge.route = key => poster && poster.tour(key); if (poster && q.has('tour')) poster.tour(q.get('tour') || 'all'); window.__circuit = { poster, stops }; });
             document.head.appendChild(s);
         }
     </script>

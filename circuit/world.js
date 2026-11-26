@@ -8,7 +8,7 @@
    main thread free; shaders compile off the main thread where the browser
    allows it. mount() returns at once; the scene fills in behind it. */
 import * as THREE from './vendor/three.module.min.js';
-import { createJump } from './jump.js?v=16.0';
+import { createJump } from './jump.js?v=17.0';
 
 export function mount(canvas, L) {
     'use strict';
@@ -146,7 +146,7 @@ export function mount(canvas, L) {
 
     /* V1.3 Session 2: the buildings are muted candy; each stop's one
        saturated signature colour lives on its mark and its accents only */
-    const DISTRICT = { about: M.grey, betta: null, education: M.white, economics: M.white, writing: M.white, projects: M.grey, contact: M.grey, journey: null };
+    const DISTRICT = { about: M.grey, betta: null, memora: null, dreama: null, education: M.white, economics: M.white, writing: M.white, projects: M.grey, contact: M.grey, journey: null };
     const SIG = {}; M.sig = {}; M.sigFlat = {};
     for (const loc of L.LOCATIONS) if (loc.signature) {
         SIG[loc.id] = loc.signature;
@@ -325,6 +325,8 @@ export function mount(canvas, L) {
             b.geometry(new THREE.SphereGeometry(0.75, 8, 6), C.accent, new THREE.Matrix4().makeTranslation(u0 + 8, 3.6, v0 + 9.5));
         }
         buildArena();
+        buildMemora();
+        buildDreama();
         buildJourney();
         if (jump) jump.buildStatic(st);   // the drop zone's target and windsock (round 7)
         buildSleeve();
@@ -393,6 +395,241 @@ export function mount(canvas, L) {
             shadowOf(pu, pv, pw, pd, ph);
         }
     }
+    /* ------------------------------------------------ Memora (round 8) */
+    /* The shootaround: a display head wearing Memora's one arm behind the
+       ear, a practice hoop in front of its face. A ball arcs up, drops
+       through the net, and as it does the camera's light flashes and the
+       faint cone of what the camera sees brightens: Memora sees where the
+       shot went. Still parts are merged; the ball, the light and the cone
+       are kept out so tick can move them. */
+    const MEMORA = L.LOCATIONS.find(l => l.id === 'memora');
+    let memo = null;
+    const keep = m => { m.userData.keep = true; return m; };
+    const mesh = (geo, mat, x, y, z, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (parent) parent.add(m); return m; };
+    /* a matte part baked straight into a stop's own vertex-coloured mesh,
+       placed within a frame: no draw call of its own */
+    function bake(id, geo, color, frame, x, y, z, rx, ry, rz, sx, sy, sz) {
+        const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx || 0, ry || 0, rz || 0)), new THREE.Vector3(sx || 1, sy || 1, sz || 1));
+        lb[id].geometry(geo, color, frame ? new THREE.Matrix4().multiplyMatrices(frame, m) : m);
+    }
+    function buildMemora() {
+        if (!MEMORA || !MEMORA.head) return;
+        const id = 'memora', hd = MEMORA.head, hp = MEMORA.hoop, R = hd.r;
+        const SKIN_TONE = '#b98262', HAIR_TONE = '#2b1f18', GRAPH = '#2a2b2e', WHITE = '#f4f2ee';
+        const device = new THREE.MeshStandardMaterial({ color: '#26272b', roughness: 0.38, metalness: 0.45 });
+        const bronze = new THREE.MeshStandardMaterial({ color: SIG[id], roughness: 0.28, metalness: 0.7 });
+        bake(id, new THREE.CylinderGeometry(R * 1.15, R * 1.28, 1.0, 32), GRAPH, null, hd.at[0], 0.8, hd.at[1]);
+        const head = new THREE.Group(); head.position.set(hd.at[0], 1.3, hd.at[1]); head.rotation.y = -hd.yaw * Math.PI / 180; head.updateMatrix();
+        const F = head.matrix.clone(), Y = 2.0 + R * 1.06;   // the head's centre above the plinth
+        const on = (geo, color, x, y, z, rx, ry, rz, sx, sy, sz) => bake(id, geo, color, F, x, y, z, rx, ry, rz, sx, sy, sz);
+        on(new THREE.CylinderGeometry(R * 0.36, R * 0.44, 2.8, 24), SKIN_TONE, -0.35, 1.3, 0);
+        on(new THREE.SphereGeometry(R, 40, 30), SKIN_TONE, 0, Y, 0, 0, 0, 0, 1, 1.14, 1.02);
+        on(new THREE.SphereGeometry(R * 1.055, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.44), HAIR_TONE, -0.22, Y + 0.18, 0, 0, 0, 0.42, 1, 1.16, 1.03);
+        for (const z of [-0.36, 0.36]) {   // eyes and brows
+            on(new THREE.SphereGeometry(0.44, 14, 10), WHITE, R * 0.88, Y + 0.28, R * z, 0, 0, 0, 0.6, 1, 1);
+            on(new THREE.SphereGeometry(0.22, 10, 8), C.ink, R * 0.96, Y + 0.28, R * z);
+            on(new THREE.BoxGeometry(0.2, 0.17, 1.15), HAIR_TONE, R * 0.94, Y + 1.02, R * z, z * 0.25);
+        }
+        on(new THREE.ConeGeometry(0.46, 1.15, 10), SKIN_TONE, R * 1.05, Y - 0.55, 0, 0, 0, -Math.PI / 2);
+        on(new THREE.BoxGeometry(0.14, 0.16, 1.35), '#7c3f36', R * 0.93, Y - 1.75, 0);
+        for (const z of [-1, 1]) {   // the ears, the near one under the arm
+            on(new THREE.TorusGeometry(0.9, 0.33, 10, 24), SKIN_TONE, -0.35, Y - 0.35, z * R * 0.99, 0, 0, 0, 0.82, 1.08, 1);
+            on(new THREE.CircleGeometry(0.62, 18), '#956348', -0.35, Y - 0.35, z * R * 1.0);
+        }
+        /* the one arm: the pod behind the ear, over the ear and along the temple to the lens by the eye */
+        const arm = new THREE.CatmullRomCurve3([[-2.75, Y - 2.5, R * 0.86], [-2.6, Y - 0.15, R * 1.02], [-1.5, Y + 1.3, R * 1.09],
+            [0.35, Y + 1.42, R * 1.09], [2.15, Y + 1.18, R * 0.99], [3.45, Y + 1.02, R * 0.78]].map(a => new THREE.Vector3(a[0], a[1], a[2])));
+        mesh(new THREE.TubeGeometry(arm, 48, 0.4, 12, false), device, 0, 0, 0, head);
+        const p0 = arm.getPoint(0), p1 = arm.getPoint(0.17);
+        const pod = mesh(new THREE.CapsuleGeometry(0.78, 1.9, 6, 14), device, (p0.x + p1.x) / 2, (p0.y + p1.y) / 2, (p0.z + p1.z) / 2, head);
+        pod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p1.clone().sub(p0).normalize()); pod.scale.set(1, 1, 0.75);
+        const end = arm.getPoint(1);
+        mesh(new THREE.CylinderGeometry(0.62, 0.62, 1.0, 20), device, end.x + 0.3, end.y, end.z, head).rotation.z = -Math.PI / 2;
+        mesh(new THREE.TorusGeometry(0.46, 0.12, 10, 24), bronze, end.x + 0.82, end.y, end.z, head).rotation.y = Math.PI / 2;
+        on(new THREE.SphereGeometry(0.36, 14, 10), C.ink, end.x + 0.72, end.y, end.z, 0, 0, 0, 0.6, 1, 1);
+        const ledMat = new THREE.MeshBasicMaterial({ color: '#ffb057', toneMapped: false });
+        const lp = arm.getPoint(0.78);
+        keep(mesh(new THREE.BoxGeometry(1.25, 0.2, 0.14), ledMat, lp.x, lp.y, lp.z + 0.42, head)).rotation.y = -0.28;
+        guts[id].push(head);
+        shadowOf(hd.at[0] - R, hd.at[1] - R, R * 2, R * 2, 9);
+        /* the hoop, its board facing the head */
+        const n = new THREE.Vector2(hd.at[0] - hp.at[0], hd.at[1] - hp.at[1]).normalize();
+        const post = new THREE.Group(); post.position.set(hp.at[0], 0, hp.at[1]); post.rotation.y = Math.atan2(-n.y, n.x); post.updateMatrix();
+        const H = post.matrix.clone(), at = (geo, color, x, y, z, rx, ry, rz) => bake(id, geo, color, H, x, y, z, rx, ry, rz);
+        at(new THREE.CylinderGeometry(0.26, 0.3, hp.rim + 1.4, 10), GRAPH, -1.9, (hp.rim + 1.4) / 2, 0);
+        at(new THREE.CylinderGeometry(1.1, 1.25, 0.35, 18), GRAPH, -1.9, 0.47, 0);
+        at(new THREE.BoxGeometry(0.22, 3.2, 4.8), WHITE, -1.55, hp.rim + 1.15, 0);
+        for (const [h, w, y, z] of [[0.16, 1.9, 0.35, 0], [0.16, 1.9, 1.7, 0], [1.5, 0.16, 1.02, -0.9], [1.5, 0.16, 1.02, 0.9]]) at(new THREE.BoxGeometry(0.06, h, w), SIG[id], -1.41, hp.rim + y, z);
+        at(new THREE.TorusGeometry(1.35, 0.13, 8, 28), '#e0612a', 0, hp.rim, 0, Math.PI / 2);
+        {   // the net: crossed cords from the rim down to a smaller ring
+            const N = 10, top = hp.rim - 0.05, low = hp.rim - 1.9;
+            const ringAt = (k, r, y) => { const a = k / N * Math.PI * 2; return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r).applyMatrix4(H); };
+            for (let k = 0; k < N; k++) for (const turn of [1, -1]) { const a = ringAt(k, 1.3, top), b = ringAt(k + turn * 1.5, 0.82, low); strut(lb[id], [a.x, a.y, a.z], [b.x, b.y, b.z], 0.07, '#9c968a'); }
+        }
+        shadowOf(hp.at[0] - 2.2, hp.at[1] - 0.4, 0.8, 0.8, hp.rim + 2.5);
+        /* what the camera sees: a faint cone from the lens to the rim */
+        head.updateMatrixWorld(true);
+        const lens = new THREE.Vector3(end.x + 1.0, end.y, end.z).applyMatrix4(head.matrixWorld);
+        const rim = new THREE.Vector3(hp.at[0], hp.rim, hp.at[1]);
+        const sight = lens.clone().sub(rim), len = sight.length();
+        const coneMat = new THREE.MeshBasicMaterial({ color: '#f29a3f', transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+        const cone = keep(new THREE.Mesh(new THREE.ConeGeometry(2.1, len, 32, 1, true), coneMat));
+        cone.position.copy(rim).addScaledVector(sight, 0.5); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), sight.clone().normalize());
+        guts[id].push(cone);
+        /* the ball: a deeper orange than the court's gold, graphite seams, one mesh */
+        const bb = new Builder(false);
+        bb.geometry(new THREE.SphereGeometry(0.82, 18, 14), '#d9641f', new THREE.Matrix4());
+        for (const rot of [[0, 0, 0], [0, Math.PI / 2, 0], [Math.PI / 2, 0, 0]]) bb.geometry(new THREE.TorusGeometry(0.83, 0.04, 5, 36), GRAPH, new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rot[0], rot[1], rot[2])));
+        const ball = keep(new THREE.Mesh(bb.build(), flat));
+        guts[id].push(ball);
+        const toward = new THREE.Vector2(hp.at[0] - hd.at[0], hp.at[1] - hd.at[1]).normalize();
+        const rest = new THREE.Vector3(hd.at[0] + toward.x * 5.4 + 1.2, 1.15, hd.at[1] + toward.y * 5.4 + 3.4);   // by the plinth, in front
+        const release = new THREE.Vector3(rest.x, 4.2, rest.z);
+        memo = { ball, ledMat, coneMat, rest, release, top: rim.clone().setY(hp.rim + 0.55), under: rim.clone().setY(hp.rim - 3.4) };
+        memoryShot(0.64);   // at rest (and under reduced motion) the ball hangs mid-arc and the light is on
+    }
+    /* one shot every 5.6 s: the rise, the flight, the drop through the net,
+       then the ball waits by the plinth for the next one */
+    const SHOT = 5.6;
+    function memoryShot(p) {
+        if (!memo) return;
+        const { ball, rest, release, top, under } = memo;
+        let seen = 0;
+        ball.visible = true;
+        if (p < 1.05) { const k = p / 1.05; ball.position.lerpVectors(release, top, k); ball.position.y += 4.2 * 4 * k * (1 - k) * 0.55; seen = k > 0.55 ? (k - 0.55) / 0.45 * 0.5 : 0; }
+        else if (p < 1.45) { const k = (p - 1.05) / 0.4; ball.position.lerpVectors(top, under, k * k); seen = 1; }
+        else if (p < 1.9) { ball.visible = false; seen = 1; }
+        else if (p < SHOT - 0.45) { ball.position.copy(rest); seen = Math.max(0, 1 - (p - 1.9) / 0.8); }
+        else { const k = (p - (SHOT - 0.45)) / 0.45; ball.position.lerpVectors(rest, release, k * k * (3 - 2 * k)); }
+        ball.rotation.z = -p * 4;
+        memo.ledMat.color.set(seen > 0.05 ? '#ffb057' : '#8a5528');
+        memo.coneMat.opacity = 0.08 + 0.16 * seen;
+    }
+
+    /* ------------------------------------------------ Dreama (round 8) */
+    /* The reading room: an open book lying toward the camera, Dreama on its
+       steel strip over the back cover, showing a painting of the place on
+       the page. Every few seconds a page turns and Dreama paints the next
+       place. The paintings are drawn on canvases here, like the lab's
+       scenes: no photographs in the world. */
+    const DREAMA = L.LOCATIONS.find(l => l.id === 'dreama');
+    let dream = null;
+    function paintPlace(kind) {
+        const cv = document.createElement('canvas'); cv.width = 320; cv.height = 214;
+        const x = cv.getContext('2d'), W = cv.width, H = cv.height;
+        const sky = (a, b, h) => { const g = x.createLinearGradient(0, 0, 0, h || H); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+        const blob = (cx, cy, rx, ry, c) => { x.fillStyle = c; x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); x.fill(); };
+        const shape = (pts, c) => { x.fillStyle = c; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.fill(); };
+        if (kind === 'city') {   // the Emerald City at the end of the yellow road
+            sky('#cfe3d0', '#f3ecd2', 150);
+            blob(60, 168, 170, 52, '#8fb07a'); blob(278, 172, 170, 60, '#7fa36d');
+            const towers = [[104, 62, 22, '#2f7d5c'], [130, 40, 26, '#3c9a72'], [160, 20, 30, '#2a6e51'], [192, 46, 24, '#3f9d75'], [216, 66, 22, '#2f7d5c']];
+            for (const [cx, top, w, c] of towers) { x.fillStyle = c; x.fillRect(cx - w / 2, top + 14, w, 128 - top); blob(cx, top + 16, w / 2, w * 0.42, c); shape([[cx - 3, top + 8], [cx, top - 14], [cx + 3, top + 8]], '#e8d9a0');
+                x.fillStyle = '#bfe3c6'; for (let y = top + 30; y < 130; y += 16) x.fillRect(cx - 3, y, 6, 8); }
+            shape([[150, 140], [170, 140], [286, H], [34, H]], '#e6c25a');
+            x.strokeStyle = 'rgba(122,88,24,0.45)'; x.lineWidth = 1.4;
+            for (let i = 1; i < 8; i++) { const y = 140 + i * i * 1.16, k = (y - 140) / (H - 140); x.beginPath(); x.moveTo(150 - 116 * k, y); x.lineTo(170 + 116 * k, y); x.stroke(); }
+            for (const [fx, c] of [[146, '#5d4a3a'], [157, '#3e5d8a'], [168, '#8a8f96'], [180, '#b9822e']]) { blob(fx, 168, 3.4, 3.4, c); x.fillStyle = c; x.fillRect(fx - 3, 171, 6, 12); }
+        } else if (kind === 'sea') {   // a ship and the white whale
+            sky('#e9e0c8', '#c7d3cf', 110);
+            for (const [cx, cy, r] of [[58, 38, 30], [84, 44, 22], [250, 30, 34], [224, 40, 20]]) blob(cx, cy, r, r * 0.5, 'rgba(255,250,236,0.85)');
+            x.fillStyle = '#4f7482'; x.fillRect(0, 108, W, H - 108);
+            for (let j = 0; j < 6; j++) { x.strokeStyle = 'rgba(226,236,232,' + (0.18 + j * 0.07) + ')'; x.lineWidth = 2; for (let i = 0; i < 9; i++) { const cx = i * 40 + (j % 2) * 18, cy = 120 + j * 17; x.beginPath(); x.arc(cx, cy, 14, Math.PI * 1.1, Math.PI * 1.9); x.stroke(); } }
+            shape([[52, 120], [118, 120], [108, 134], [62, 134]], '#5b4332');
+            shape([[84, 118], [84, 52], [114, 110]], '#f4ead2'); shape([[80, 118], [80, 66], [54, 112]], '#e9dcc0'); x.fillStyle = '#5b4332'; x.fillRect(81, 46, 3, 74);
+            blob(214, 168, 62, 25, '#f2efe6'); shape([[266, 166], [300, 142], [292, 170], [302, 186]], '#f2efe6'); blob(178, 162, 3, 3, '#2a2a2a');
+            x.strokeStyle = '#f2efe6'; x.lineWidth = 3; for (const d of [-14, 0, 14]) { x.beginPath(); x.moveTo(186, 144); x.quadraticCurveTo(186 + d, 118, 186 + d * 1.9, 126); x.stroke(); }
+        } else {   // a castle on its rock at night
+            sky('#1c2447', '#4c5886', 160);
+            blob(252, 44, 24, 24, '#f3e8bd'); blob(262, 38, 20, 20, '#3a4570');
+            for (let i = 0; i < 38; i++) blob((i * 83) % W, (i * 47) % 108, 1.1, 1.1, 'rgba(255,248,220,0.8)');
+            shape([[0, H], [0, 170], [52, 148], [96, 112], [150, 126], [206, 106], [250, 156], [W, 168], [W, H]], '#161a2e');
+            x.fillStyle = '#10131f'; for (const [cx, top, w] of [[108, 62, 22], [138, 78, 40], [180, 50, 20], [204, 74, 18]]) { x.fillRect(cx - w / 2, top, w, 66); shape([[cx - w / 2 - 3, top], [cx, top - 24], [cx + w / 2 + 3, top]], '#10131f'); }
+            x.fillStyle = '#f2c260'; for (const [wx, wy] of [[106, 80], [136, 94], [150, 94], [178, 68], [178, 88], [204, 90], [124, 108]]) x.fillRect(wx, wy, 5, 8);
+        }
+        x.fillStyle = 'rgba(255,250,235,0.05)'; for (let i = 0; i < 900; i++) x.fillRect((i * 193) % W, (i * 71) % H, 2, 2);   // paper grain
+        const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+        return tex;
+    }
+    function roundedRect(w, h, r) {
+        const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+        s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
+        s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+        s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+        return s;
+    }
+    function buildDreama() {
+        if (!DREAMA || !DREAMA.book) return;
+        const id = 'dreama', bk = DREAMA.book, [pw, pd] = bk.page, K = bk.scale || 1;
+        const PAPER_TONE = '#f6f1e6', COVER_TONE = '#34406a', TYPE_TONE = '#8f887c';
+        const steel = new THREE.MeshStandardMaterial({ color: '#cfd2d6', roughness: 0.28, metalness: 0.85 });
+        const gold = new THREE.MeshStandardMaterial({ color: '#e3ab94', roughness: 0.26, metalness: 0.85 });
+        const book = new THREE.Group(); book.position.set(bk.at[0], 0.3, bk.at[1]); book.rotation.y = (90 - bk.face) * Math.PI / 180; book.scale.setScalar(K); book.updateMatrix();
+        const F = book.matrix.clone(), on = (geo, color, x, y, z, rx, ry, rz) => bake(id, geo, color, F, x, y, z, rx, ry, rz);
+        on(new THREE.BoxGeometry(pw * 2 + 1.3, 0.5, pd + 1.0), COVER_TONE, 0, 0.25, 0);
+        const rows = (add, first) => {   // rows of type, the first row of the right page a chapter heading
+            for (let i = 0; i < Math.floor((pd - 2.2) / 0.82); i++) {
+                const z = -pd / 2 + 1.25 + i * 0.82;
+                const head = first && i === 0, short = (i % 5 === 3);
+                const w = head ? pw * 0.42 : (short ? pw * 0.5 : pw - 1.7);
+                add(w, head ? 0.34 : 0.22, head ? 0 : (short ? -(pw - 1.7 - w) / 2 : 0), head ? z - 0.1 : z);
+            }
+        };
+        for (const side of [-1, 1]) {   // the two open pages, each tipped a little down to its outer edge, the type lying on them
+            const page = new THREE.Matrix4().compose(new THREE.Vector3(side * (pw / 2 + 0.06), 1.12, 0),
+                new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -side * 0.065)), new THREE.Vector3(1, 1, 1));
+            const P = new THREE.Matrix4().multiplyMatrices(F, page);
+            bake(id, new THREE.BoxGeometry(pw, 1.2, pd), PAPER_TONE, P, 0, 0, 0);
+            rows((w, d, x, z) => bake(id, new THREE.BoxGeometry(w, 0.05, d), TYPE_TONE, P, x, 0.62, z), side > 0);
+        }
+        on(new THREE.BoxGeometry(0.22, 0.1, pd), '#cfc5b2', 0, 1.99, 0);
+        /* the turning page, pivoting on the spine, one mesh with its type */
+        /* flat colours, no baked shading: a lifted page stays paper white */
+        const sheet = new Builder(false), rect = (x0, x1, z0, z1, y, color) => sheet.quad([x0, y, z0], [x0, y, z1], [x1, y, z1], [x1, y, z0], color);
+        rect(0.1, pw - 0.1, -pd / 2 + 0.15, pd / 2 - 0.15, 0, '#f1ecdf');
+        for (let i = 0; i < 9; i++) for (const y of [-0.04, 0.04]) { const z = -pd / 2 + 1.3 + i * 1.0; rect(1.0, pw - (i % 4 === 3 ? 3.2 : 1.0), z, z + 0.2, y, TYPE_TONE); }
+        const flip = new THREE.Group(); flip.position.set(0, 2.06, 0);
+        flip.add(keep(new THREE.Mesh(sheet.build(), flat)));
+        flip.rotation.z = -0.065; flip.visible = false; book.add(flip);
+        /* the strip over the back cover, rising behind the right-hand page, and its ledge */
+        const cx = pw * 0.56, back = -pd / 2 - 0.55;
+        mesh(new THREE.BoxGeometry(1.5, 5.4, 0.26), steel, cx, 3.0, back, book);
+        mesh(new THREE.BoxGeometry(1.5, 0.22, 1.15), steel, cx, 0.62, back + 0.5, book);
+        mesh(new THREE.BoxGeometry(2.6, 0.34, 0.9), steel, cx, 5.75, back + 0.2, book);
+        /* Dreama: a playing card of a screen in rose gold, tilted back */
+        const dev = new THREE.Group(); dev.position.set(cx, 8.75, back + 0.2); dev.rotation.x = -0.2;
+        const body = new THREE.ExtrudeGeometry(roundedRect(8.2, 5.8, 0.85), { depth: 0.5, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.12, bevelSegments: 2, curveSegments: 8 });
+        body.translate(0, 0, -0.25);
+        mesh(body, gold, 0, 0, 0, dev);
+        const paints = ['city', 'sea', 'castle'].map(paintPlace);
+        const face = keep(mesh(new THREE.PlaneGeometry(7.3, 4.9), new THREE.MeshBasicMaterial({ map: paints[0], toneMapped: false }), 0, 0, 0.4, dev));
+        const fresh = keep(mesh(new THREE.PlaneGeometry(7.3, 4.9), new THREE.MeshBasicMaterial({ map: paints[1], transparent: true, opacity: 0, toneMapped: false }), 0, 0, 0.41, dev));
+        fresh.visible = false;
+        mesh(new THREE.BoxGeometry(0.28, 1.05, 0.34), gold, 4.22, -1.65, 0.05, dev);   // the one button, low on the right edge
+        dev.updateMatrix(); bake(id, new THREE.SphereGeometry(0.2, 10, 8), C.ink, new THREE.Matrix4().multiplyMatrices(F, dev.matrix), -2.9, 3.0, 0.05);   // the camera in the top edge
+        book.add(dev);
+        guts[id].push(book);
+        shadowOf(bk.at[0] - pw * K, bk.at[1] - pd * K / 2, pw * 2 * K, pd * K, 2.2 * K);
+        const mk = DREAMA.mark;   // the mark stands behind the book on two posts
+        for (const du of [-8, 8]) bake(id, new THREE.BoxGeometry(0.6, mk.at[2], 0.6), '#2a2b2e', null, mk.at[0] + du, mk.at[2] / 2, mk.at[1]);
+        dream = { flip, face, fresh, paints };
+    }
+    /* a page every 7.5 s: it lifts at 4.8 s, is across at 6.0 s, and the new
+       place arrives on the screen as the page lands */
+    const TURN = 7.5;
+    function pageTurn(t) {
+        if (!dream) return;
+        const cycle = Math.floor(t / TURN), p = t - cycle * TURN;
+        const { flip, face, fresh, paints } = dream, next = (cycle + 1) % paints.length, now = cycle % paints.length;
+        const turning = p >= 4.8 && p < 6.0;
+        flip.visible = turning;
+        if (turning) { const k = (p - 4.8) / 1.2, e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; flip.rotation.z = -0.065 + e * (Math.PI + 0.13); }
+        const f = Math.min(1, Math.max(0, (p - 5.6) / 0.7));
+        if (face.material.map !== paints[now]) { face.material.map = paints[now]; face.material.needsUpdate = true; }
+        if (fresh.material.map !== paints[next]) { fresh.material.map = paints[next]; fresh.material.needsUpdate = true; }
+        fresh.visible = f > 0; fresh.material.opacity = f;
+    }
+
     /* ------------------------------------------------ the Journey (round 7) */
     /* The lab on the map. The drawn timeline of building Betta
        (circuit/lab.js, the same scene the stop's panel shows) plays on a
@@ -751,14 +988,14 @@ export function mount(canvas, L) {
         /* D: three projects, the wide board above it */
         frame(SU, SV, 18, 0.7, 5.6, 15);
         board(dotBoard(90, 28, [
-            { text: 'POSTURE CUE', col: 3, row: 2, color: NEON.cyan }, { text: 'VISUAL MAPPING', col: 3, row: 11, color: NEON.white },
-            { text: 'BLUETOOTH CAR', col: 3, row: 20, color: NEON.cyan }
+            { text: 'MEMORA', col: 3, row: 2, color: NEON.cyan }, { text: 'DREAMA', col: 3, row: 11, color: NEON.white },
+            { text: 'POSTURE CUE', col: 3, row: 20, color: NEON.cyan }
         ]), 18, 5.6, [SU + 9, 17.8, SF]);
-        /* E: the stat and the tap on top; this one flickers */
+        /* E: the stat and the Betta line on top; this one flickers (round 8: the old wrist-tap words went) */
         frame(SU, SV, 16, 0.7, 5.6, 20.6);
         board(dotBoard(80, 28, [
-            { text: 'TOP 4 OF 221', col: 4, row: 2, color: NEON.cyan }, { text: 'A TAP ON', col: 4, row: 11, color: NEON.white },
-            { text: 'THE WRIST', col: 4, row: 20, color: NEON.cyan }
+            { text: 'TOP 4 OF 221', col: 4, row: 2, color: NEON.cyan }, { text: 'BEST FORM', col: 4, row: 11, color: NEON.white },
+            { text: 'A HABIT', col: 4, row: 20, color: NEON.cyan }
         ]), 16, 5.6, [SU + 8, 23.4, SF], 0, true);
         /* B: the circuit name down the tower's right face, one letter under the next */
         const nameItems = [...'WADA RING'].map((ch, i) => ({ text: ch, col: 1, row: 1 + i * 8, color: i < 4 ? NEON.cyan : NEON.white }));
@@ -1100,7 +1337,7 @@ export function mount(canvas, L) {
         }
         if (!running) render();
     }
-    const fontJson = fetch('circuit/vendor/chakra-petch-bold.typeface.json?v=16.0').then(r => r.json());
+    const fontJson = fetch('circuit/vendor/chakra-petch-bold.typeface.json?v=17.0').then(r => r.json());
 
     /* ------------------------------------------------ the type hoardings (V1.2, V1.3) */
     /* Three lines of type on trackside boards. Frames and posts go up with
@@ -1561,6 +1798,8 @@ export function mount(canvas, L) {
         placeHeli(t, dt);
         if (jump) jump.tick(dt, t);
         journeyTick(dt);
+        memoryShot((t + 1.2) % SHOT);   // Memora's practice shot
+        pageTurn(t);                    // Dreama's page
         waveFlag(t);
         shimmerAt((t % 8) / 8);   // the sleeve shimmer, base to cuff every eight seconds
         flickerStep(t);           // one board flickers
@@ -1599,7 +1838,7 @@ export function mount(canvas, L) {
     const dressed = Promise.all([readyPromise, fontsReady]).then(dressHoardings, dressHoardings);
     const marked = Promise.all([readyPromise, fontJson]).then(([, font]) => buildMarks(font)).catch(err => console.warn('marks', err));
     /* round 7: the Journey's screen, once the world is up and the fonts are in (its number and dates are type) */
-    const journeyReady = JOURNEY ? Promise.all([readyPromise, fontsReady]).then(() => import('./lab.js?v=16.0')).then(mountJourneyLab).catch(err => console.warn('journey screen', err)) : Promise.resolve();
+    const journeyReady = JOURNEY ? Promise.all([readyPromise, fontsReady]).then(() => import('./lab.js?v=17.0')).then(mountJourneyLab).catch(err => console.warn('journey screen', err)) : Promise.resolve();
 
     /* screen helpers for the navigation layer */
     const _v = new THREE.Vector3();

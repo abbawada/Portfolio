@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreama | Abba Wada</title>
+    <meta name="description" content="Dreama is a thin screen that clips to your book and paints each scene as you read. Designed, not built yet.">
+    <meta property="og:title" content="Dreama: you turn the pages, Dreama paints the places">
+    <meta property="og:image" content="https://abbawada.github.io/Portfolio/images/dreama_finishes.jpg">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css?v=17.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+</head>
+<body data-wave="0.55">
+    <canvas id="wave" aria-hidden="true"></canvas>
+
+    <header class="site-header shell">
+        <a class="site-name" href="index.html">Abba Wada</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="betta.html">Betta</a>
+            <a href="memora.html">Memora</a>
+            <a href="dreama.html" aria-current="page">Dreama</a>
+            <a href="projects.html">Projects</a>
+            <a href="writing.html">Writing</a>
+            <a href="about.html">About</a>
+            <a href="index.html?tour" class="nav-start">Start here</a>
+        </nav>
+    </header>
+
+    <main class="shell">
+        <section class="betta-header">
+            <svg class="product-mark" viewBox="0 0 56 46" width="56" height="46" aria-hidden="true" focusable="false">
+                <rect x="5" y="3" width="46" height="31" rx="7" fill="none" stroke="#c98d76" stroke-width="5"/>
+                <path d="M12 28c6-9 11-12 17-8 5 3 9 1 15-6v14H12z" fill="#2f7d5c"/><circle cx="39" cy="12" r="3.4" fill="#c6a15b"/>
+                <path d="M28 34v9" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <p class="betta-kicker">Side project</p>
+            <h1 class="betta-title">Dreama</h1>
+            <p class="betta-tagline">You turn the pages. Dreama paints the places.</p>
+            <p class="betta-lede">A thin screen that clips to your book and paints each scene as you read.</p>
+            <p class="product-status">Designed, not built yet</p>
+        </section>
+
+        <section class="betta-showcase showcase-wide">
+            <figure class="film">
+                <video id="dreamaFilm" data-src="videos/dreama_concept.mp4" data-poster="images/dreama_concept_poster.jpg" data-autoplay="true" muted loop playsinline preload="none" width="1280" height="720" aria-label="Concept animation of Dreama on The Wonderful Wizard of Oz"></video>
+                <button class="video-motion-toggle" type="button" aria-controls="dreamaFilm" aria-pressed="false">Play video</button>
+                <figcaption>Concept animation, no sound. The book is <em>The Wonderful Wizard of Oz</em>; the words and meanings are the ones Dreama is designed to show for that page.</figcaption>
+            </figure>
+        </section>
+
+        <section class="product-section">
+            <h2>How Dreama is designed to work</h2>
+            <div class="figure-pair">
+                <ol class="showcase-steps steps-paper">
+                    <li><div>Clip Dreama to your book&rsquo;s back cover.<span>Dreama&rsquo;s clip hooks over the back cover, never a page, so your pages turn freely.</span></div></li>
+                    <li><div>Read. Dreama&rsquo;s camera follows your page.<span>You never touch it.</span></div></li>
+                    <li><div>The story reaches a new place. Dreama paints it.<span>One press shows the three hardest words on your page, each explained the way the book uses it. Hold the button and say any other word, and Dreama explains that one too.</span></div></li>
+                </ol>
+                <figure class="product-figure">
+                    <img src="images/dreama_clip.jpg" alt="Dreama on its steel clip above an open book, a fingertip on its one button" width="1100" height="735" loading="lazy" decoding="async">
+                    <figcaption>Up close: Dreama&rsquo;s steel clip hooks over the back cover, and its one button sits low on the right edge. Concept design.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="product-section">
+            <h2>The pictures these books never had.</h2>
+            <ul class="paintings">
+                <li><figure><img src="images/dreama_paint_emerald_city.jpg" alt="A painting of the Emerald City" width="640" height="396" loading="lazy" decoding="async"><figcaption><strong>The Emerald City</strong><em>The Wonderful Wizard of Oz</em></figcaption></figure></li>
+                <li><figure><img src="images/dreama_paint_moby_dick.jpg" alt="A painting of the white whale at sea" width="640" height="400" loading="lazy" decoding="async"><figcaption><strong>The white whale</strong><em>Moby-Dick</em></figcaption></figure></li>
+                <li><figure><img src="images/dreama_paint_gatsby.jpg" alt="A painting of a green light across the water at night" width="640" height="360" loading="lazy" decoding="async"><figcaption><strong>The green light</strong><em>The Great Gatsby</em></figcaption></figure></li>
+                <li><figure><img src="images/dreama_paint_dracula.jpg" alt="A painting of Castle Dracula on its rock" width="640" height="400" loading="lazy" decoding="async"><figcaption><strong>Castle Dracula</strong><em>Dracula</em></figcaption></figure></li>
+                <li><figure><img src="images/dreama_paint_odyssey.jpg" alt="A painting of the Sirens' island" width="640" height="400" loading="lazy" decoding="async"><figcaption><strong>The Sirens&rsquo; island</strong><em>The Odyssey</em></figcaption></figure></li>
+            </ul>
+            <p>Dreama paints places, not faces, so the characters stay yours. An AI model painted these examples.</p>
+        </section>
+
+        <section class="product-section">
+            <h2>What I&rsquo;ve built so far</h2>
+        </section>
+        <section class="betta-milestones is-tight">
+            <div class="betta-stats">
+                <div class="betta-stat">
+                    <span class="betta-stat-headline">16 of 16</span>
+                    <p>Tested in simulation: Dreama found the open page 16 times out of 16. The first Dreama is ready to build.</p>
+                </div>
+                <div class="betta-stat">
+                    <span class="betta-stat-headline">Four layers</span>
+                    <p>A first Dreama circuit board on the ESP32-P4, laid out in KiCad with zero design-rule errors. Claude helped me design it. Not ordered.</p>
+                </div>
+                <div class="betta-stat">
+                    <span class="betta-stat-headline">Dreama One</span>
+                    <p>The proof of concept, from parts you can buy today. The parts list is ready; nothing is printed or built yet. <a href="https://dreama-build.vercel.app" target="_blank" rel="noopener noreferrer" class="betta-link">Build guide &rarr;</a></p>
+                </div>
+            </div>
+            <div class="proof-figures">
+                <figure class="product-figure">
+                    <img src="images/dreama_board.jpg" alt="The first Dreama circuit board in 3D as KiCad draws it" width="900" height="763" loading="lazy" decoding="async">
+                    <figcaption>The first Dreama board, as KiCad draws it.</figcaption>
+                </figure>
+                <figure class="product-figure">
+                    <img src="images/dreama_one.jpg" alt="A drawing of Dreama One, a black case with a colour screen showing the Emerald City, on a clip above an open book" width="1100" height="717" loading="lazy" decoding="async">
+                    <figcaption>Dreama One as drawn from the parts&rsquo; published sizes. Not built yet.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="product-section">
+            <h2>Novels first. Next, textbooks. Then pictures that move.</h2>
+            <div class="figure-pair">
+                <figure class="product-figure">
+                    <img src="images/dreama_rome.jpg" alt="A history textbook open at the Roman Forum, with Dreama painting the Forum above the page" width="1100" height="618" loading="lazy" decoding="async">
+                    <figcaption><strong>Next: textbooks</strong>Read about ancient Rome. See it. Concept picture, made by an AI model.</figcaption>
+                </figure>
+                <figure class="product-figure">
+                    <video data-src="videos/dreama_throw.mp4" data-poster="images/dreama_throw_poster.jpg" controls preload="none" muted loop playsinline width="1920" height="1080" aria-label="Concept animation: Dreama plays a thrown ball above a physics textbook page"></video>
+                    <figcaption><strong>Then: moving pictures</strong>A textbook can only freeze the throw. Dreama plays it. Concept animation, no sound.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="product-quote">
+            <p>Make the paper book the most vivid way to read.</p>
+            <p>I&rsquo;m the reader Dreama is for. I love paper books, but some pages I can&rsquo;t picture.</p>
+        </section>
+
+        <section class="betta-footer">
+            <div class="betta-tags">
+                <span>ESP32-P4</span>
+                <span>KiCad</span>
+                <span>3D CAD</span>
+                <span>Python</span>
+                <span>Claude Code</span>
+            </div>
+            <div class="product-next">
+                <a href="https://dreama-site.vercel.app" target="_blank" rel="noopener noreferrer" class="betta-link">Try Dreama on a page &rarr;</a>
+                <a href="memora.html" class="betta-link">See Memora &rarr;</a>
+                <a href="projects.html" class="betta-link">All projects &rarr;</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="wave.js?v=17.0"></script>
+    <script src="script.js?v=17.0"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* Wada Ring, navigation. Phase 3, V1.2 label pass; round 7 tour and jump.
    Explore (drag pans, wheel and pinch zoom), persistent labels, fly-to,
-   the mini-map, Start lap (round 7: a ride round the track that stops at
-   every stop and opens it), the helicopter jump (round 7) and the
+   the mini-map, the tour behind Start here (rounds 7 and 8: a ride that opens
+   the stops in the order that serves a visitor), the helicopter jump (round 7) and the
    keyboard. Nothing here moves the camera on its own: every camera move
    answers the visitor. */
 export function attach(world, L, dom) {
@@ -16,8 +16,9 @@ export function attach(world, L, dom) {
        plate still fits, Betta sits just above the centre of the screen.
        Round 7: the plate grew 40 on the far side, so the view sits further
        back on the plan and a little wider. */
-    const homeView = () => (portrait() ? { x: 104, z: 92, zoom: 1.58 } : { x: 110, z: 82, zoom: 1.02 });   // a phone keeps round 6's scale and looks at the middle of the infield
-    const layoutShift = () => { view.shiftPx = portrait() ? Math.round(canvas.clientHeight * 0.12) : 0; };
+    const homeView = () => (portrait() ? { x: 104, z: 92, zoom: 1.72 } : { x: 110, z: 82, zoom: 1.02 });   // round 8: ten labels, so a phone starts a little closer and looks at the middle of the infield
+    /* the world sits lower under the name block: on an upright phone, and a little on a short desktop (round 8) */
+    const layoutShift = () => { const h = canvas.clientHeight; view.shiftPx = portrait() ? Math.round(h * (h < 760 ? 0.065 : 0.07)) : Math.round(h * (h < 760 ? 0.045 : h <= 820 ? 0.062 : 0)); };
     const FLY_MS = 750, LIFT = 1.2, STOP_ZOOM = 2.6, LAP_ZOOM = 2.1, LAP_PAUSE = 1700;
     const RIGHT = [Math.SQRT1_2, -Math.SQRT1_2], UP = [-Math.SQRT1_2, -Math.SQRT1_2], SIN30 = 0.5;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -151,7 +152,7 @@ export function attach(world, L, dom) {
             const s = project(loc.anchor[0], loc.labelZ + lift, loc.anchor[1]);
             if (measure) { p.w = p.el.offsetWidth; p.h = p.el.offsetHeight; }
             /* a chip that would run off the right edge hangs left of its dot instead (round 7: the Journey on a phone) */
-            let sideKey = loc.labelSide || 'right';
+            let sideKey = (loc.phoneSide && portrait()) ? loc.phoneSide : (loc.labelSide || 'right');
             if (sideKey === 'right' && p.w > 0 && s[0] - 6 + p.w > canvas.clientWidth - 4) sideKey = 'left';
             else if (sideKey === 'left' && p.w > 0 && s[0] - p.w + 6 < 4) sideKey = 'right';
             if (sideKey !== p.side) { p.side = sideKey; p.el.classList.toggle('is-left', sideKey === 'left'); }
@@ -192,7 +193,7 @@ export function attach(world, L, dom) {
         const pit = 'M' + L.sample(L.PIT, 8, false).map(p => mapXY(p[0], p[1]).map(f1).join(',')).join('L');
         let html = '<path d="' + path + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
                    '<path d="' + pit + '" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>';
-        const MAP_OFF = { about: [4, -4], betta: [5.5, 2.6], journey: [5.5, -2], education: [-5.5, 2.6, 'end'], economics: [5.5, 2.6], writing: [-5.5, 2.6, 'end'], projects: [-5.5, 8, 'end'], contact: [5.5, 8] };
+        const MAP_OFF = { about: [-4, -3, 'end'], betta: [3, -4], memora: [5.5, 2.6], dreama: [-5.5, 0, 'end'], journey: [5.5, -2], education: [5.5, 7], economics: [5.5, 2.6], writing: [-5.5, 5, 'end'], projects: [-5.5, 2, 'end'], contact: [0, 11, 'middle'] };
         for (const loc of L.LOCATIONS) {   // the number sits beside each dot at rest; nothing waits for a hover
             const [x, y] = mapXY(loc.anchor[0], loc.anchor[1]), o = MAP_OFF[loc.id] || [5.5, 2.6];
             html += '<circle class="ring-map-stop" data-id="' + loc.id + '" cx="' + f1(x) + '" cy="' + f1(y) + '" r="3" role="button" aria-label="Stop ' + loc.num + ', ' + loc.name + '"/>' +
@@ -222,7 +223,6 @@ export function attach(world, L, dom) {
             dom.hopPrev.innerHTML = '<span class="ring-hop-arrow" aria-hidden="true">&larr;</span> ' + h.prev.num + '&nbsp;&nbsp;' + h.prev.name; dom.hopPrev.dataset.id = h.prev.id;
             dom.hopNext.innerHTML = h.next.num + '&nbsp;&nbsp;' + h.next.name + ' <span class="ring-hop-arrow" aria-hidden="true">&rarr;</span>'; dom.hopNext.dataset.id = h.next.id;
         }
-        dom.panel.scrollTop = 0;
         dom.panel.hidden = false;
         if (reduced.matches) dom.panel.classList.add('is-open');
         else setTimeout(() => dom.panel.classList.add('is-open'), 20);   // a timer, not a frame: throttled tabs still get the fade
@@ -230,6 +230,7 @@ export function attach(world, L, dom) {
         if (!tour.on) dom.panelClose.focus({ preventScroll: true });   // on the lap the focus stays on the lap's own controls
         if (world.attendStop) world.attendStop(loc.id, 'open');   // the visitor's tour is the race's one live input
         if (dom.onOpen) dom.onOpen(loc);
+        dom.panel.scrollTop = 0;   // after it shows and fills: a hidden panel ignores this, and opened where the last one was left
     }
     function closePanel() {
         dom.panel.classList.remove('is-open');
@@ -252,7 +253,8 @@ export function attach(world, L, dom) {
         /* a sheet rises from below: aim the stop at about 30% down the screen, above it */
         const shiftY = sheet ? (window.innerHeight * (tour.on ? 0.28 : 0.2) + (view.shiftPx || 0)) * k / SIN30 : 0;   // on the lap the bar sits above the sheet, so the stop rides higher
         const lift = loc.labelZ * 0.45 * 1.73;   // tall stops: centre halfway up, so the label stays in view
-        return { x: loc.anchor[0] + RIGHT[0] * shift + UP[0] * (lift - shiftY), z: loc.anchor[1] + RIGHT[1] * shift + UP[1] * (lift - shiftY), zoom };
+        const at = loc.aim || loc.anchor;   // round 8: a stop whose chip hangs off to one side is still framed on its middle
+        return { x: at[0] + RIGHT[0] * shift + UP[0] * (lift - shiftY), z: at[1] + RIGHT[1] * shift + UP[1] * (lift - shiftY), zoom };
     }
     function show(id, after) {
         const loc = byId[id]; if (!loc) return;
@@ -278,84 +280,97 @@ export function attach(world, L, dom) {
         refreshStill();
     }
 
-    /* ------------------------------------------------ Start lap (round 7) */
-    /* The lap is a ride round the circuit that stops at every stop. The
-       camera leaves the start line and rides the track at a steady clip;
-       as it reaches a stop it pulls in, opens that stop, and holds it while
-       a bar runs out. Then the panel closes and the ride goes on to the
-       next one, and after the last it crosses the line and goes home. The
-       bar stands still while the pointer is on the panel, and stops for
-       good once the visitor scrolls, clicks or types in it, until they
-       press Next stop. Leave lap, Escape, the Start lap button again, a
-       label, the map, a drag or a Grid row all end it. Under reduced
-       motion the ride is a cut. */
+    /* ------------------------------------------------ the tour: Start here (rounds 7 and 8) */
+    /* The tour rides the circuit between stops: from the start line to the
+       first, then the shorter way round to the next, pulling in to open
+       each one and holding it while a bar runs out. Round 8: the order is
+       the one that serves a visitor weighing the work (L.ROUTES), not the
+       order along the road, and the About stop offers one field's route.
+       The first stop holds longer, so the choice can be made, and the last
+       (Contact) holds until Finish. The bar stands still while the pointer
+       is on the panel, and stops for good once the visitor scrolls, clicks
+       or types in it, until they press Next. Leave tour, Escape, the Start
+       here button again, a label, the map, a drag or a Grid row all end it.
+       Under reduced motion the ride is a cut. */
     const startS = fr[L.nearest(fr, [L.START.u, L.START.v])].s;
-    const TOUR_DWELL = 9, TOUR_LEG_MIN = 1.6, TOUR_LEG_MAX = 4.2, TOUR_AHEAD = 6, TOUR_ZOOM = 2.1;
-    const tour = { on: false, phase: null, i: -1, rel: 0, from: 0, to: 0, speed: 0, left: 0, held: false, sticky: false, flying: false, timer: 0,
-        stops: L.LAP.filter(id => byId[id]).map(id => { const at = byId[id].lapAt || byId[id].anchor; const s = fr[L.nearest(fr, at)].s; return { id, rel: ((s - startS) % lapLen + lapLen) % lapLen }; }).sort((a, b) => a.rel - b.rel) };
-    const rideAim = rel => {
+    const TOUR_DWELL = 9, TOUR_DWELL_FIRST = 16, TOUR_LEG_MIN = 1.2, TOUR_LEG_MAX = 3.6, TOUR_AHEAD = 6, TOUR_ZOOM = 2.1;
+    const trackRel = id => { const at = byId[id].lapAt || byId[id].anchor; const s = fr[L.nearest(fr, at)].s; return ((s - startS) % lapLen + lapLen) % lapLen; };
+    const routeStops = key => (L.ROUTES[key] || L.LAP).filter(id => byId[id]).map(id => ({ id, rel: trackRel(id) }));
+    const tour = { on: false, phase: null, route: 'all', i: -1, rel: 0, from: 0, span: 0, p: 0, dur: 1, dir: 1, left: 0, held: false, sticky: false, flying: false, timer: 0, target: 0, stops: routeStops('all') };
+    const rideAim = (rel, dir) => {
         const p = poseAt(startS + rel), k = Math.hypot(p.tx, p.tz) || 1;
-        return { x: p.x + p.tx / k * TOUR_AHEAD, z: p.z + p.tz / k * TOUR_AHEAD, zoom: TOUR_ZOOM * (portrait() ? 1.3 : 1) };
+        return { x: p.x + p.tx / k * TOUR_AHEAD * dir, z: p.z + p.tz / k * TOUR_AHEAD * dir, zoom: TOUR_ZOOM * (portrait() ? 1.3 : 1) };
     };
+    const dwellAt = i => (i === 0 ? TOUR_DWELL_FIRST : TOUR_DWELL);
     function setTourBar() {
         if (!dom.tourBar) return;
         const n = tour.stops.length, i = tour.i, at = i >= 0 && i < n ? byId[tour.stops[i].id] : null;
-        const next = i + 1 < n ? byId[tour.stops[i + 1].id] : null;
+        const after = tour.phase === 'stop' ? i + 1 : tour.target;
+        const next = after < n ? byId[tour.stops[after].id] : null;
+        const route = tour.route !== 'all' ? L.ROUTE_NAMES[tour.route] + '  ·  ' : '';
         let text;
-        if (tour.phase === 'stop' && at) text = 'Lap  ' + (i + 1) + ' of ' + n + '  ·  ' + at.name + (tour.sticky ? '  ·  held' : '');
-        else if (tour.phase === 'done') text = 'Lap complete';
-        else text = next || (i < 0 && n) ? 'Next  ·  ' + (next || byId[tour.stops[0].id]).name : 'To the line';
+        if (tour.phase === 'stop' && at) text = route + (i + 1) + ' of ' + n + '  ·  ' + at.name + (tour.sticky ? '  ·  held' : '');
+        else if (tour.phase === 'done') text = 'Tour complete';
+        else text = route + 'Next  ·  ' + (next ? next.name : '');
         if (dom.tourStep.textContent !== text) dom.tourStep.textContent = text;
         dom.tourNext.hidden = tour.phase === 'done';
-        dom.tourNext.textContent = tour.phase === 'stop' ? (next ? 'Next stop' : 'Finish') : 'Skip ahead';
+        dom.tourNext.textContent = tour.phase === 'stop' ? (next ? 'Next' : 'Finish') : 'Skip ahead';
         dom.tourBar.classList.toggle('is-held', tour.phase === 'stop' && (tour.held || tour.sticky));
         dom.tourBar.classList.toggle('is-riding', tour.phase !== 'stop');
     }
     function setTourFill(f) { if (dom.tourFill) dom.tourFill.style.transform = 'scaleX(' + clamp(f, 0, 1).toFixed(3) + ')'; }
     function setLapButton(on) {
-        dom.lapBtn.textContent = on ? 'Leave lap' : 'Start lap'; dom.lapBtn.setAttribute('aria-pressed', String(on));
+        dom.lapBtn.textContent = on ? 'Leave tour' : 'Start here'; dom.lapBtn.setAttribute('aria-pressed', String(on));
         document.body.classList.toggle('ring-lapping', on);
         if (dom.tourBar) dom.tourBar.hidden = !on;
         under.at = 0;
     }
-    function startLap() {
-        if (tour.on) return endTour(true);
+    /* the button passes its click event; the About stop and the address pass a route's name */
+    function startLap(route) {
+        const key = typeof route === 'string' && L.ROUTES[route] ? route : null;
+        if (tour.on && !key) return endTour(true);
         if (jump.on) endJump(false);
-        if (open) { open = null; closePanel(); }
-        tour.on = true; tour.i = -1; tour.rel = 0; tour.held = false; tour.sticky = false; lapMark = null;
+        tour.route = key || 'all'; tour.stops = routeStops(tour.route);
+        const here = !!key && open === tour.stops[0].id;   // chosen on the first stop: go straight on to its second
+        if (open && !here) { open = null; closePanel(); }
+        tour.on = true; tour.held = false; tour.sticky = false; lapMark = null; clearTimeout(tour.timer);
+        const fromButton = document.activeElement === dom.lapBtn;
         setLapButton(true); hideHint();
         if (dom.tourBar) { dom.tourBar.classList.remove('is-done'); setTourFill(0); }
+        if (fromButton && dom.tourNext) dom.tourNext.focus({ preventScroll: true });   // the button hides on the tour; the keyboard goes to Next
+        if (here) { tour.i = 0; tour.rel = tour.stops[0].rel; tour.phase = 'stop'; return nextStop(); }
+        tour.i = -1; tour.rel = 0;
         rideTo(0);
     }
-    /* ride from where the lap is to stop k (or the line, past the last) */
+    /* ride from where the tour is to stop k, the shorter way round */
     function rideTo(k) {
         if (!tour.on) return;
-        const n = tour.stops.length;
-        tour.phase = 'ride';
-        tour.from = tour.rel; tour.to = k < n ? tour.stops[k].rel : lapLen;
-        const legs = Math.max(0, tour.to - tour.from);
-        tour.speed = legs / clamp(legs / 34, TOUR_LEG_MIN, TOUR_LEG_MAX);   // a long leg goes quicker, a short one never crawls
-        tour.target = k;
+        if (k >= tour.stops.length) return finishTour();
+        let d = (tour.stops[k].rel - tour.rel) % lapLen;
+        if (d > lapLen / 2) d -= lapLen; else if (d < -lapLen / 2) d += lapLen;
+        tour.phase = 'ride'; tour.target = k;
+        tour.from = tour.rel; tour.span = d; tour.p = 0; tour.dir = d < 0 ? -1 : 1;
+        tour.dur = clamp(Math.abs(d) / 40, TOUR_LEG_MIN, TOUR_LEG_MAX);   // a long leg goes quicker, a short one never crawls
         setTourBar(); setTourFill(0);
-        if (reduced.matches) { tour.rel = tour.to; arrive(); return; }
-        const aim = rideAim(tour.rel);
+        if (reduced.matches) { tour.rel = tour.stops[k].rel; arrive(); return; }
+        const aim = rideAim(tour.rel, tour.dir);
         tour.flying = true;
         flyTo(aim.x, aim.z, aim.zoom, () => { tour.flying = false; });
     }
     function arrive() {
         if (!tour.on) return;
-        const k = tour.target, n = tour.stops.length;
-        if (k >= n) return finishTour();
-        tour.i = k; tour.phase = 'stop'; tour.left = TOUR_DWELL; tour.held = false; tour.sticky = false; lapMark = null;
+        const k = tour.target;
+        tour.i = k; tour.phase = 'stop'; tour.left = dwellAt(k); tour.held = false; tour.sticky = false; lapMark = null;
         setTourBar(); setTourFill(0);
         show(tour.stops[k].id);
     }
     function nextStop() {
         if (!tour.on) return;
         if (tour.phase === 'ride') {   // skip the rest of this leg
-            fly = null; tour.flying = false; tour.rel = tour.to; arrive(); return;   // the skip drops the move on purpose: arrive() flies to the stop
+            fly = null; tour.flying = false; tour.rel = tour.stops[tour.target].rel; arrive(); return;   // the skip drops the move on purpose: arrive() flies to the stop
         }
         if (tour.phase !== 'stop') return;
+        if (tour.i >= tour.stops.length - 1) return finishTour();
         open = null; closePanel(); returnTo = null;
         rideTo(tour.i + 1);
     }
@@ -363,7 +378,8 @@ export function attach(world, L, dom) {
         tour.phase = 'done'; setTourBar(); setTourFill(1);
         if (dom.tourBar) dom.tourBar.classList.add('is-done');
         clearTimeout(tour.timer);
-        tour.timer = setTimeout(() => endTour(true), reduced.matches ? 1200 : 1600);
+        /* round 8: the last stop stays open (Contact), so the visitor ends where the way to reach him is */
+        tour.timer = setTimeout(() => { endTour(false); if (open && dom.panelClose) dom.panelClose.focus({ preventScroll: true }); }, reduced.matches ? 700 : 900);
     }
     function endTour(home) {
         if (!tour.on) return;
@@ -381,21 +397,23 @@ export function attach(world, L, dom) {
         if (!tour.on) return;
         if (tour.phase === 'ride') {
             if (tour.flying || fly) return;
-            tour.rel = Math.min(tour.to, tour.rel + tour.speed * dt);
-            const aim = rideAim(tour.rel), k = Math.min(1, dt * 6);
+            tour.p = Math.min(1, tour.p + dt / tour.dur);
+            tour.rel = tour.from + tour.span * tour.p;
+            const aim = rideAim(tour.rel, tour.dir), k = Math.min(1, dt * 6);
             view.target.x += (aim.x - view.target.x) * k; view.target.z += (aim.z - view.target.z) * k;
             view.zoom += (aim.zoom - view.zoom) * Math.min(1, dt * 2.5);
             settle();
-            const near = tour.stops.find(st => { const d = Math.abs(st.rel - tour.rel); return Math.min(d, lapLen - d) < 11; });
+            const near = tour.stops.find(st => { const d = ((st.rel - tour.rel) % lapLen + lapLen) % lapLen; return Math.min(d, lapLen - d) < 11; });
             lapMark = near ? near.id : null;
-            setTourFill(tour.to > tour.from ? (tour.rel - tour.from) / (tour.to - tour.from) : 1);
-            if (tour.rel >= tour.to) arrive();
+            setTourFill(tour.p);
+            if (tour.p >= 1) arrive();
             return;
         }
         if (tour.phase === 'stop') {
-            const held = tour.held || tour.sticky || panelHeld() || fly;
+            const last = tour.i >= tour.stops.length - 1;   // Contact stays until Finish
+            const held = last || tour.held || tour.sticky || panelHeld() || fly;
             if (!held) tour.left -= dt;
-            setTourFill(1 - tour.left / TOUR_DWELL);
+            setTourFill(last ? 1 : 1 - tour.left / dwellAt(tour.i));
             if (dom.tourBar) dom.tourBar.classList.toggle('is-held', !!(tour.held || tour.sticky));
             if (tour.left <= 0) nextStop();
         }
@@ -517,7 +535,7 @@ export function attach(world, L, dom) {
         if (!dom.hint) return;
         if (store.get(HINT_KEY)) { dom.hint.hidden = true; return; }
         let coarse = false; try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) { /* no media queries: the mouse copy stands */ }
-        if (coarse) dom.hint.textContent = 'Tap a stop to open it, or the helicopter to jump.';   // a finger taps; the markup carries the mouse copy
+        if (coarse) dom.hint.textContent = 'Tap a stop to open it, or the helicopter to skydive.';   // a finger taps; the markup carries the mouse copy
         dom.hint.hidden = false; hint.shown = true;
         hint.timer = setTimeout(hideHint, 9000);
     }
@@ -605,7 +623,7 @@ export function attach(world, L, dom) {
         hideHint();
         if (e.key === 'Escape') { if (jump.on) endJump(true); else if (tour.on) endTour(true); else if (open) close(); return; }
         if (open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-            if (tour.on) return;   // on the lap the arrows are the panel's own (a case grid scrolls); Next stop moves on
+            if (tour.on) return;   // on the tour the arrows are the panel's own (a case grid scrolls); Next moves on
             const h = hopTargets(open); go(e.key === 'ArrowLeft' ? h.prev.id : h.next.id); e.preventDefault(); return;
         }
         if (open || tour.on || jump.on) return;
@@ -726,7 +744,7 @@ export function attach(world, L, dom) {
     if (dom.jumpExit) dom.jumpExit.addEventListener('click', () => endJump(true));
     if (dom.jumpAgain) dom.jumpAgain.addEventListener('click', jumpAgain);
     if (dom.jumpHome) dom.jumpHome.addEventListener('click', () => endJump(true));
-    /* on the lap, the panel holds the bar: hovering it pauses, working in it stops the clock until Next stop */
+    /* on the tour, the panel holds the bar: hovering it pauses, working in it stops the clock until Next */
     dom.panel.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') tour.held = true; });
     dom.panel.addEventListener('pointerleave', () => { tour.held = false; });
     const stick = e => { if (tour.on && tour.phase === 'stop' && !(dom.panelClose && dom.panelClose.contains(e.target))) { tour.sticky = true; setTourBar(); } };
@@ -753,7 +771,7 @@ export function attach(world, L, dom) {
     layoutShift(); { const hv = homeView(); view.target.x = hv.x; view.target.z = hv.z; view.zoom = hv.zoom; } settle();
     showHint();
 
-    return { go, close, startLap, endLap: endTour, endTour, nextStop, startJump, endJump, panBy, zoomAt, flyTo, FLY_MS, setGrid, attendCase, homeView,
-             state: () => ({ open, lap: tour.on, tour: { on: tour.on, phase: tour.phase, i: tour.i, stop: tour.i >= 0 && tour.stops[tour.i] ? tour.stops[tour.i].id : null, left: +tour.left.toFixed(2), held: tour.held, sticky: tour.sticky, rel: +tour.rel.toFixed(1), stops: tour.stops.map(s => s.id) },
+    return { go, close, startLap, chooseRoute: startLap, endLap: endTour, endTour, nextStop, startJump, endJump, panBy, zoomAt, flyTo, FLY_MS, setGrid, attendCase, homeView,
+             state: () => ({ open, lap: tour.on, tour: { on: tour.on, route: tour.route, phase: tour.phase, i: tour.i, stop: tour.i >= 0 && tour.stops[tour.i] ? tour.stops[tour.i].id : null, left: +tour.left.toFixed(2), held: tour.held, sticky: tour.sticky, rel: +tour.rel.toFixed(1), stops: tour.stops.map(s => s.id) },
                  jump: { on: jump.on, phase: jump.phase, close: jump.close, card: jump.cardShown }, zoom: view.zoom, target: [view.target.x, view.target.z], hover, focus, flying: !!fly }) };
 }

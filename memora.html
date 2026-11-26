@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memora | Abba Wada</title>
+    <meta name="description" content="Memora is an ear-worn camera for athletes, in design: it is meant to see every shot you make and miss, and keep no pictures.">
+    <meta property="og:title" content="Memora: remembers every shot, records none">
+    <meta property="og:image" content="https://abbawada.github.io/Portfolio/images/memora_worn.jpg">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css?v=17.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+</head>
+<body data-wave="0.55">
+    <canvas id="wave" aria-hidden="true"></canvas>
+
+    <header class="site-header shell">
+        <a class="site-name" href="index.html">Abba Wada</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="betta.html">Betta</a>
+            <a href="memora.html" aria-current="page">Memora</a>
+            <a href="dreama.html">Dreama</a>
+            <a href="projects.html">Projects</a>
+            <a href="writing.html">Writing</a>
+            <a href="about.html">About</a>
+            <a href="index.html?tour" class="nav-start">Start here</a>
+        </nav>
+    </header>
+
+    <main class="shell">
+        <section class="betta-header">
+            <svg class="product-mark" viewBox="0 0 64 44" width="64" height="44" aria-hidden="true" focusable="false">
+                <path d="M9 38c-5-9-3-22 6-27 8-5 17-4 24-1l14 5" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="55" cy="16" r="6.5" fill="#141414"/><circle cx="55" cy="16" r="2.6" fill="#c0702f"/>
+                <rect x="24" y="8.5" width="11" height="3" rx="1.5" fill="#c0702f" transform="rotate(7 29 10)"/>
+            </svg>
+            <p class="betta-kicker">Side project</p>
+            <h1 class="betta-title">Memora</h1>
+            <p class="betta-tagline">Remembers every shot. Records none.</p>
+            <p class="betta-lede">Talk to your AI from behind your ear. Memora sees every shot you make and miss, and keeps no pictures.</p>
+            <p class="product-status">Designed, not built yet</p>
+        </section>
+
+        <section class="betta-showcase">
+            <figure class="showcase-media">
+                <img src="images/memora_worn.jpg" alt="An athlete wearing Memora, a thin dark arm behind the ear with a small camera at the temple" width="1000" height="941" decoding="async">
+                <figcaption>Concept image.</figcaption>
+            </figure>
+            <div class="showcase-copy">
+                <h2>How Memora is designed to work</h2>
+                <ol class="showcase-steps">
+                    <li><div>Ask out loud.<span>Between sets, ask &ldquo;How were my threes?&rdquo; and hear the answer. Nothing goes in your ear, so you still hear your team.</span></div></li>
+                    <li><div>Every shot, counted.<span>Makes and misses log themselves in a driveway, a park, or a school gym. No tripod, and no camera on the hoop.</span></div></li>
+                    <li><div>No pictures kept.<span>Memora reads each frame on the device, keeps only the result, like &ldquo;made,&rdquo; and erases the frame.</span></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="product-section">
+            <h2>Memora in 40 seconds</h2>
+            <figure class="film">
+                <video data-src="videos/memora_how_it_works.mp4" data-poster="images/memora_film_poster.jpg" controls preload="none" playsinline width="1280" height="720" aria-label="Concept animation of how Memora is designed to work"></video>
+                <figcaption>Concept animation with narration. Memora is designed and has not been built. Every number shown is an example.</figcaption>
+            </figure>
+        </section>
+
+        <section class="product-section">
+            <h2>What I&rsquo;ve built so far</h2>
+        </section>
+        <section class="betta-milestones is-tight">
+            <div class="betta-stats">
+                <div class="betta-stat">
+                    <span class="betta-stat-headline">Six layers</span>
+                    <p>My first Memora board, 40 &times; 24 mm, routed in KiCad with zero design-rule errors. Claude helped me design it. I never ordered it, because the voice board replaces it.</p>
+                </div>
+                <div class="betta-stat">
+                    <span class="betta-stat-headline">Voice board</span>
+                    <p>The next board adds a microphone and a speaker, so you can talk to Memora. Its schematic passes KiCad&rsquo;s electrical rule check. Layout comes next.</p>
+                </div>
+                <div class="betta-stat">
+                    <span class="betta-stat-headline">About 22 g</span>
+                    <p>Memora One, my first prototype, drawn in the product&rsquo;s shape behind one ear, with a spring ear hook. The weight is an estimate from the CAD files; nothing is printed yet.</p>
+                </div>
+                <div class="betta-stat">
+                    <span class="betta-stat-headline">Next: the eye test</span>
+                    <p>Can a camera at the temple call free-throw makes and misses 95% of the time? That test comes before any boards are ordered.</p>
+                </div>
+            </div>
+            <div class="proof-figures">
+                <figure class="product-figure">
+                    <img src="images/memora_board.jpg" alt="The first Memora circuit board as KiCad draws it" width="900" height="567" loading="lazy" decoding="async">
+                    <figcaption>The first Memora board, as KiCad draws it.</figcaption>
+                </figure>
+                <figure class="product-figure">
+                    <img src="images/memora_shell.jpg" alt="Memora One's shell drawn in CAD: a dark pod behind the ear, an arm over the ear, and a camera at its end" width="490" height="350" loading="lazy" decoding="async">
+                    <figcaption>Memora One&rsquo;s shell, drawn in CAD with its ear hook.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="product-section">
+            <h2>Betta feels the shot. Memora sees where it went.</h2>
+            <p>Memora is designed to work with Betta&rsquo;s sleeve. The sleeve buzzes when you repeat your best form, and Memora tells it whether that shot went in, so the sleeve learns which of your own shots go in.</p>
+        </section>
+
+        <section class="product-section">
+            <h2>First, basketball players. Then every athlete, then everyone.</h2>
+            <figure class="film product-figure">
+                <img src="images/memora_finishes.jpg" alt="Four Memoras laid side by side in graphite, silver, navy, and bronze" width="1400" height="402" loading="lazy" decoding="async">
+                <figcaption>One thin arm behind the ear, in graphite, silver, navy, and bronze. Concept design.</figcaption>
+            </figure>
+        </section>
+
+        <section class="betta-footer">
+            <div class="betta-tags">
+                <span>KiCad</span>
+                <span>CAD in Python</span>
+                <span>Embedded</span>
+                <span>Claude Code</span>
+            </div>
+            <div class="product-next">
+                <a href="dreama.html" class="betta-link">See Dreama &rarr;</a>
+                <a href="projects.html" class="betta-link">All projects &rarr;</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="wave.js?v=17.0"></script>
+    <script src="script.js?v=17.0"></script>
+</body>
+</html>

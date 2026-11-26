@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=17.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -20,9 +20,12 @@
         <a class="site-name" href="index.html">Abba Wada</a>
         <nav class="site-nav" aria-label="Primary">
             <a href="betta.html">Betta</a>
+            <a href="memora.html">Memora</a>
+            <a href="dreama.html">Dreama</a>
             <a href="projects.html" aria-current="page">Projects</a>
             <a href="writing.html">Writing</a>
             <a href="about.html">About</a>
+            <a href="index.html?tour" class="nav-start">Start here</a>
         </nav>
     </header>
 
@@ -31,16 +34,25 @@
             <h1 class="page-title">Projects</h1>
         </header>
 
-        <section id="shelfZone" hidden>
+        <section class="now" aria-labelledby="nowTitle">
+            <h2 class="section-h" id="nowTitle">Now building</h2>
+            <ul class="now-grid">
+                <li><a href="betta.html"><img src="images/betta_sleeve_hero-800.jpg" alt="" width="800" height="450" decoding="async"><strong>Betta</strong><span>Make your best form a habit. A shooting sleeve that buzzes when your form is right.</span></a></li>
+                <li><a href="memora.html"><img src="images/memora_worn.jpg" alt="" width="1000" height="941" style="object-position: 55% 30%" decoding="async"><strong>Memora</strong><span>Remembers every shot. Records none. An ear-worn camera for athletes, in design.</span></a></li>
+                <li><a href="dreama.html"><img src="images/dreama_finishes.jpg" alt="" width="1400" height="782" decoding="async"><strong>Dreama</strong><span>You turn the pages. Dreama paints the places. A screen that clips to your book, in design.</span></a></li>
+            </ul>
+        </section>
+
+        <section id="shelfZone" class="shelf-head" hidden>
             <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
             <div class="shelf-wrap">
                 <div class="shelf" id="shelf" aria-label="Project shelf"></div>
                 <button class="shelf-nav prev" id="shelfPrev" type="button" aria-label="Scroll the shelf left" hidden>&#8249;</button>
                 <button class="shelf-nav next" id="shelfNext" type="button" aria-label="Scroll the shelf right" hidden>&#8250;</button>
             </div>
-            <p class="xmb-hint">DRAG THE SHELF · CLICK A CASE TO FLIP IT · ARROW KEYS WORK TOO</p>
+            <p class="xmb-hint"><span class="hint-fine">DRAG THE SHELF · CLICK A CASE TO FLIP IT · ARROW KEYS WORK TOO</span><span class="hint-touch">SWIPE THE SHELF · TAP A CASE TO FLIP IT</span></p>
             <div class="plain-group" id="shelfExtra" hidden>
-                <h2 class="section-h">No case yet</h2>
+                <h2 class="section-h">More projects</h2>
                 <ul class="plain-list"></ul>
             </div>
         </section>
@@ -53,6 +65,8 @@
                 <ul class="plain-list">
                     <li><a href="https://www.youtube.com/watch?v=Hr_AOARKWCw" target="_blank" rel="noopener noreferrer">Posture Cue →</a> Wearable that tracks spinal alignment and cues you upright after 15 seconds of slouching.</li>
                     <li><a href="https://www.instagram.com/reel/Ddv8Qr_gruP/" target="_blank" rel="noopener noreferrer">Skydiving →</a> A jump instrument in the making: barometer, LiDAR, GPS, haptics.</li>
+                    <li><a href="memora.html">Memora →</a> An ear-worn camera for athletes, in design.</li>
+                    <li><a href="dreama.html">Dreama →</a> A screen that clips to your book and paints each scene, in design.</li>
                 </ul>
             </div>
             <div class="plain-group">
@@ -65,6 +79,7 @@
             <div class="plain-group">
                 <h2 class="section-h">IoT</h2>
                 <ul class="plain-list">
+                    <li><a href="https://learn-photon2.vercel.app" target="_blank" rel="noopener noreferrer">Learn Photon 2 →</a> Interactive 3D lessons for USC's smart-devices course on the Particle Photon 2.</li>
                     <li>Home Temperature Monitor. IoT unit that logs temperature and humidity in real time.
                         <video controls preload="none" poster="images/Home_monitor.jpg" src="videos/Temp_Home_Monitor.mp4" width="600" height="960" playsinline aria-label="Home Temperature Monitor video"></video>
                     </li>
@@ -80,7 +95,7 @@
             <div class="plain-group">
                 <h2 class="section-h">Side Quests</h2>
                 <ul class="plain-list">
-                    <li>Wheelchair Basketball Volunteering. Volunteering with adaptive sports programs.
+                    <li>Wheelchair basketball. Volunteering with adaptive sports programs.
                         <video controls preload="none" poster="images/wheelchair_poster.jpg" src="videos/Wheelchair_Basketball.mp4" width="1280" height="720" playsinline aria-label="Wheelchair basketball video"></video>
                     </li>
                     <li>The Medici Network. I built research packets on the speakers and themes ahead of Medici LA 26. After the event, I wrote the 10 Key Takeaways report and produced it print-ready.</li>
@@ -89,10 +104,10 @@
         </section>
     </main>
 
-    <script src="wave.js"></script>
-    <script src="script.js"></script>
-    <script src="betta-capture.js"></script>
-    <script src="cases.js"></script>
+    <script src="wave.js?v=17.0"></script>
+    <script src="script.js?v=17.0"></script>
+    <script src="betta-capture.js?v=17.0"></script>
+    <script src="cases.js?v=17.0"></script>
     <script>
     CaseShelf.mount({
         zone: document.getElementById('shelfZone'),

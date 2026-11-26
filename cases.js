@@ -47,8 +47,8 @@
         /* Cover files are swappable; nothing below depends on image contents. */
         var CASES = [
             { id: 'betta', cat: 'Wearables', title: 'Betta', serial: 'AWUS-30250', dom: '#27211b',
-              line: 'The shooting sleeve that learns the shot only you take.',
-              blurb: 'Your shot has a signature. Betta learns it. Dual IMUs at the elbow and wrist read every rep 100 times a second, and the moment one drifts, a tap on the wrist calls the correction.',
+              line: 'Make your best form a habit.',
+              blurb: 'Your own shot, not a textbook one. Two sensors, on the back of your hand and your forearm, read every shot, and the sleeve buzzes when your form is right.',
               video: { src: 'videos/betta_court_rep.mp4', poster: 'images/betta_poster_court.jpg', w: 720, h: 1280,
                        alt: 'A player shoots a free throw in the Betta sleeve',
                        cap: 'FIRST COURT SESSION · 21 OF 28 REPS BUZZED.' },
@@ -60,7 +60,7 @@
                  so the court clip stands alone here; the rig keeps its place on
                  betta.html with its own dated caption. */
               capture: false,
-              links: [['VIEW FULL CASE STUDY', 'betta.html'], ['BETTA.LIVE', 'https://betta.live']] },
+              links: [['VIEW FULL CASE STUDY', 'betta.html'], ['TRAINBETTA.TECH', 'https://trainbetta.tech']] },
             { id: 'posture-cue', cat: 'Wearables', title: 'Posture Cue', serial: 'AWUS-30311', dom: '#78625a',
               line: 'Wearable that tracks spinal alignment and cues you upright after 15 seconds of slouching.',
               blurb: 'Your spine keeps the score. Posture Cue tracks your alignment through the whole day and cues you upright after 15 seconds of slouching.',
@@ -105,11 +105,14 @@
            panel grid until their cases exist; text verbatim from the plain list.
            Skydiving has no cover and no case: its only link is the reel. */
         var EXTRA = [
-            { id: 'wheelchair', cat: 'Side Quests', title: 'Wheelchair Basketball Volunteering', serial: 'AWUS-30437',
+            { id: 'wheelchair', cat: 'Side Quests', title: 'Wheelchair basketball', serial: 'AWUS-30437',
               line: 'Volunteering with adaptive sports programs.',
               video: { src: 'videos/Wheelchair_Basketball.mp4', poster: 'images/wheelchair_poster.jpg', w: 1280, h: 720, alt: 'Wheelchair basketball video' } },
             { id: 'medici', cat: 'Side Quests', title: 'The Medici Network', serial: 'AWUS-30475',
               line: 'I built research packets on the speakers and themes ahead of Medici LA 26. After the event, I wrote the 10 Key Takeaways report and produced it print-ready.' },
+            { id: 'learn-photon2', cat: 'IoT', title: 'Learn Photon 2', serial: 'AWUS-30533',
+              line: 'Interactive 3D lessons for USC\'s smart-devices course on the Particle Photon 2.',
+              links: [['OPEN THE LESSONS', 'https://learn-photon2.vercel.app']] },
             { id: 'skydiving', cat: 'Wearables', title: 'Skydiving', serial: 'AWUS-30510',
               line: 'A jump instrument in the making: barometer, LiDAR, GPS, haptics.',
               links: [['WATCH THE REEL', 'https://www.instagram.com/reel/Ddv8Qr_gruP/']] }
@@ -669,6 +672,8 @@
             });
             on(shelf, 'wheel', function (e) {
                 if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    /* round 8: at either end the wheel goes on scrolling the page, which the shelf no longer traps */
+                    if (e.deltaY > 0 ? shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 1 : shelf.scrollLeft <= 0) return;
                     shelf.scrollLeft += e.deltaY;
                     e.preventDefault();
                 }
