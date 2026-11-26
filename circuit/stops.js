@@ -25,7 +25,7 @@ export function createStops(L, dom) {
     /* the same three groups as about.html */
     const SKILLS = [
         ['Hardware', ['Embedded firmware (C++)', 'Arduino', 'ESP32', 'Particle Photon 2', 'XIAO nRF52840', 'IMUs (BNO085, LSM6DSV16X)', 'Haptics', 'Circuit design', 'Soldering', 'KiCad', 'Fusion 360', '3D printing', 'IoT']],
-        ['Programming and tools', ['Python', 'C++', 'C#', 'SQL', 'R', 'NumPy', 'VectorBT', 'MATLAB', 'React', 'Three.js', 'TypeScript', 'Tableau', 'Excel', 'Claude Code']],
+        ['Programming and tools', ['Python', 'C++', 'C#', 'SQL', 'R', 'NumPy', 'VectorBT', 'MATLAB', 'React', 'Three.js', 'TypeScript', 'Tableau', 'Excel']],
         ['Finance and strategy', ['Financial modeling (LBO, DCF, M&A)', 'Valuation', 'Quantitative analysis', 'Risk management', 'A/B testing', 'Tokenomics research', 'Data analysis']]
     ];
     const LINKEDIN = 'https://www.linkedin.com/in/abbawada1/';
